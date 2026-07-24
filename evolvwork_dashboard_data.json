@@ -1,0 +1,893 @@
+{
+  "acquisition": [
+    {
+      "id": "ACC-001",
+      "name": "Kopran Laboratories Limited",
+      "track": "Acquisition",
+      "engagementModel": "EvolvWorks runs outbound via a client-provided email ID (contract worker); qualified leads CC'd to the client team",
+      "profile": {
+        "industry": "Pharmaceuticals - APIs & Finished Dosage Forms",
+        "founded": 1958,
+        "hq": "Mumbai, Maharashtra, India",
+        "employees": "500+ (KRLL subsidiary: 538 per FY24 filings)",
+        "marketData": "NSE: KOPRAN | BSE: 524280 | Market cap ~INR 899-983 Cr (late Jun 2026)",
+        "locations": "Formulation plant: Khopoli | API plants: Mahad and Panoli",
+        "leadershipNotes": "New Independent Director appointed May 2026; a Non-Exec Director resigned Mar 2026"
+      },
+      "brief": "Kopran Laboratories is a 67-year-old, globally accredited (USFDA, EU GMP, UK-MHRA) pharmaceutical manufacturer with 500+ employees, mid-amalgamation with parent Kopran Limited (approved 3 Jun 2026) and simultaneously expanding API capacity at Panoli (clearance for 97 MT/month, Jun 2026). Actively hiring across Formulation (16 open roles) and just raised INR 18.75 Cr via rights issue. Three independent signals - merger, expansion, hiring - all point toward a near-term infrastructure and workforce-provisioning need.",
+      "supportingFacts": "Amalgamation approved 3 Jun 2026 | Panoli clearance Jun 2026 | 16 open Formulation roles (Jul 2026) | Rights issue INR 18.75 Cr | USFDA zero-observation inspection Apr 2025 | New Independent Director May 2026",
+      "signals": {
+        "included": [
+          {
+            "signal_id": "SIG-001",
+            "signal_type": "M&A / Restructuring",
+            "signal_detail": "Amalgamation of Kopran Laboratories Ltd into Kopran Limited approved 3 Jun 2026",
+            "date_or_period": "Jun 2026",
+            "why_it_matters": "Post-merger entities typically consolidate & refresh IT infrastructure across merged sites",
+            "signal_strength_score": 82,
+            "scored_by": "Gemini",
+            "source_link": "scanx.trade",
+            "account_id": "ACC-001",
+            "included_in_final_selection": "Yes",
+            "exclusion_reason": null
+          },
+          {
+            "signal_id": "SIG-002",
+            "signal_type": "Facility Expansion",
+            "signal_detail": "Environmental Clearance for API capacity expansion to 97 MT/month at Panoli, Gujarat",
+            "date_or_period": "Jun 2026",
+            "why_it_matters": "New/expanded manufacturing capacity typically requires parallel IT infrastructure buildout",
+            "signal_strength_score": 78,
+            "scored_by": "Gemini",
+            "source_link": "business-standard.com",
+            "account_id": "ACC-001",
+            "included_in_final_selection": "Yes",
+            "exclusion_reason": null
+          },
+          {
+            "signal_id": "SIG-003",
+            "signal_type": "Active Hiring",
+            "signal_detail": "16 open roles in Formulation Division (Jul 2026), plus Asset Manager and other listings",
+            "date_or_period": "Jul 2026 (ongoing)",
+            "why_it_matters": "Active hiring at this volume signals near-term device provisioning need",
+            "signal_strength_score": 65,
+            "scored_by": "Gemini",
+            "source_link": "indeed.com",
+            "account_id": "ACC-001",
+            "included_in_final_selection": "Yes",
+            "exclusion_reason": null
+          },
+          {
+            "signal_id": "SIG-004",
+            "signal_type": "Capital Raise",
+            "signal_detail": "KRLL rights issue approved (1:12, INR 90 premium), raising INR 18.75 Cr for working capital",
+            "date_or_period": "May 2026",
+            "why_it_matters": "A working-capital raise timed with the merger suggests active funding for operational scale-up",
+            "signal_strength_score": 55,
+            "scored_by": "Gemini",
+            "source_link": "scanx.trade",
+            "account_id": "ACC-001",
+            "included_in_final_selection": "Yes",
+            "exclusion_reason": null
+          },
+          {
+            "signal_id": "SIG-005",
+            "signal_type": "Leadership Change",
+            "signal_detail": "New Independent Director appointed May 2026; a Non-Exec Director resigned Mar 2026",
+            "date_or_period": "Mar-May 2026",
+            "why_it_matters": "Board changes around a merger often precede a broader operational/IT strategy refresh",
+            "signal_strength_score": 40,
+            "scored_by": "Gemini",
+            "source_link": "scanx.trade",
+            "account_id": "ACC-001",
+            "included_in_final_selection": "Yes",
+            "exclusion_reason": null
+          },
+          {
+            "signal_id": "SIG-006",
+            "signal_type": "Compliance / Quality Strength",
+            "signal_detail": "USFDA inspection of Mahad facility, Apr 2025 - zero observations",
+            "date_or_period": "Apr 2025",
+            "why_it_matters": "A clean regulatory track record reduces vendor-risk friction, supporting faster procurement",
+            "signal_strength_score": 35,
+            "scored_by": "Gemini",
+            "source_link": "substack.com (regulatory filing analysis)",
+            "account_id": "ACC-001",
+            "included_in_final_selection": "Yes",
+            "exclusion_reason": null
+          }
+        ],
+        "contextOnly": [
+          {
+            "signal_id": "SIG-007",
+            "signal_type": "Risk / Compliance Watch",
+            "signal_detail": "Maharashtra GST search operation at Mumbai office and Khopoli facility, 21 Jan 2026",
+            "date_or_period": "Jan 2026",
+            "why_it_matters": "Not a buying signal - flagged for balance/context only, per company disclosure",
+            "signal_strength_score": null,
+            "scored_by": "Gemini",
+            "source_link": "scanx.trade (company disclosure)",
+            "account_id": "ACC-001",
+            "included_in_final_selection": "Context Only",
+            "exclusion_reason": null
+          }
+        ],
+        "excluded": [
+          {
+            "signal_id": "SIG-012",
+            "signal_type": "Excluded - Low Specificity",
+            "signal_detail": "General employee LinkedIn posts referencing company culture/hiring sentiment",
+            "date_or_period": "Ongoing",
+            "why_it_matters": "Not tied to a verifiable event - too diffuse to act on",
+            "signal_strength_score": 22,
+            "scored_by": "Gemini",
+            "source_link": "linkedin.com (aggregate scan)",
+            "exclusion_reason": "Excluded by human review: not a discrete, verifiable event",
+            "account_id": "ACC-001",
+            "included_in_final_selection": "No"
+          },
+          {
+            "signal_id": "SIG-013",
+            "signal_type": "Excluded - Low Specificity",
+            "signal_detail": "Generic pharma-industry trend article mentioning Kopran only in a company list",
+            "date_or_period": "Jun 2026",
+            "why_it_matters": "Company-specific relevance too weak to act on",
+            "signal_strength_score": 15,
+            "scored_by": "Gemini",
+            "source_link": "industry trade press (aggregate scan)",
+            "exclusion_reason": "Excluded by human review: passing mention, not account-specific",
+            "account_id": "ACC-001",
+            "included_in_final_selection": "No"
+          }
+        ]
+      },
+      "humanReview": {
+        "ai_candidate_signals_detected": 9,
+        "human_selected_signals": 7,
+        "excluded_count": 2,
+        "reviewer_role": "GTM Analyst - Human Review",
+        "review_date": "2026-07-23",
+        "narrowing_criteria": "Kept signals tied to a discrete, verifiable, dated event with a credible public source. Excluded diffuse sentiment (employee posts) and passing-mention listicle content with no company-specific detail.",
+        "account_id": "ACC-001"
+      },
+      "useCaseMapping": [
+        {
+          "priority": "Primary",
+          "lenovo_business_unit": "Infrastructure Solutions",
+          "service_offering": "Data-center / server refresh",
+          "signal_ids_referenced": "SIG-001, SIG-002",
+          "rationale": "Post-amalgamation IT consolidation (SIG-001) plus the Panoli capacity expansion (SIG-002) both independently drive a need to unify and scale server/data-center infrastructure across merged sites.",
+          "account_id": "ACC-001",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "priority": "Secondary",
+          "lenovo_business_unit": "Workforce Solutions",
+          "service_offering": "Device-as-a-Service (TruScale)",
+          "signal_ids_referenced": "SIG-003",
+          "rationale": "16 open Formulation Division roles is a hiring-growth signal - per our standard mapping logic, hiring growth routes to Device-as-a-Service (TruScale) rather than a one-off hardware purchase, since new headcount needs devices provisioned on an ongoing basis, not a single order.",
+          "account_id": "ACC-001",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "priority": "Tertiary",
+          "lenovo_business_unit": "Services",
+          "service_offering": "Managed / Compliance-Grade IT Services",
+          "signal_ids_referenced": "SIG-006",
+          "rationale": "The USFDA zero-observation track record (SIG-006) signals a validated-systems environment where managed services with compliance guarantees are a better fit than commodity IT support.",
+          "account_id": "ACC-001",
+          "generated_by": "Claude (live API)"
+        }
+      ],
+      "contacts": [
+        {
+          "contact_id": "CON-001",
+          "name": "Surendra Somani",
+          "role_title": "Executive Vice Chairman & Managing Director (CEO)",
+          "email_dummy_demo_only": "surendra.somani@kopran-demo.io",
+          "decision_authority": "High",
+          "primary_action_contact": "No",
+          "mapped_business_unit": "Infrastructure Solutions",
+          "mapped_service_offering": "Data-center / server refresh (Primary)",
+          "mapping_rationale": "Final sign-off authority sits with the CEO on the account's single biggest recommended line",
+          "tenure_or_context": "~28 years tenure; overall management since 1981",
+          "relevance_to_signal": "Final decision authority tied to the amalgamation (SIG-001)",
+          "contact_status": "[REAL PERSON - public company officer]",
+          "account_id": "ACC-001",
+          "email_outreach_status": "Not Started",
+          "linkedin_outreach_status": "Not Started",
+          "source": "simplywall.st / kopran.com board page"
+        },
+        {
+          "contact_id": "CON-002",
+          "name": "Basant K. Soni",
+          "role_title": "Chief Financial Officer",
+          "email_dummy_demo_only": "basant.soni@kopran-demo.io",
+          "decision_authority": "High",
+          "primary_action_contact": "No",
+          "mapped_business_unit": "Infrastructure Solutions + Workforce Solutions",
+          "mapped_service_offering": "Capex approval across both recommended lines",
+          "mapping_rationale": "CFO approves the budget funding whichever lines get greenlit - tied to the rights issue (SIG-004), not to one BU specifically",
+          "tenure_or_context": "~11 years tenure",
+          "relevance_to_signal": "Approves capex; directly relevant to the rights issue (SIG-004)",
+          "contact_status": "[REAL PERSON - public company officer]",
+          "account_id": "ACC-001",
+          "email_outreach_status": "Not Started",
+          "linkedin_outreach_status": "Not Started",
+          "source": "simplywall.st management data"
+        },
+        {
+          "contact_id": "CON-003",
+          "name": "Ajit Jain",
+          "role_title": "Chief Operating Officer",
+          "email_dummy_demo_only": "ajit.jain@kopran-demo.io",
+          "decision_authority": "High",
+          "primary_action_contact": "Yes",
+          "mapped_business_unit": "Infrastructure Solutions",
+          "mapped_service_offering": "Data-center / server refresh (Primary)",
+          "mapping_rationale": "Owns plant-level operations across Khopoli/Mahad/Panoli - the direct operational owner of the Panoli expansion driving this recommendation (SIG-002)",
+          "tenure_or_context": "~15 years tenure",
+          "relevance_to_signal": "Owns plant operations - PRIMARY contact for Panoli expansion (SIG-002), the top signal",
+          "contact_status": "[REAL PERSON - public company officer]",
+          "account_id": "ACC-001",
+          "email_outreach_status": "Not Started",
+          "linkedin_outreach_status": "Not Started",
+          "source": "simplywall.st management data"
+        },
+        {
+          "contact_id": "CON-004",
+          "name": "Varun Somani",
+          "role_title": "Managing Director, Kopran Laboratories Ltd",
+          "email_dummy_demo_only": "varun.somani@kopran-demo.io",
+          "decision_authority": "Medium",
+          "primary_action_contact": "No",
+          "mapped_business_unit": "Infrastructure Solutions",
+          "mapped_service_offering": "Data-center / server refresh (Primary)",
+          "mapping_rationale": "Leads the specific entity being merged in - the consolidation driving this recommendation is his entity's IT stack, not the parent's",
+          "tenure_or_context": "Board member since 29 May 2018",
+          "relevance_to_signal": "Direct leadership of the entity being merged in (SIG-001)",
+          "contact_status": "[REAL PERSON - public company officer]",
+          "account_id": "ACC-001",
+          "email_outreach_status": "Not Started",
+          "linkedin_outreach_status": "Not Started",
+          "source": "kopran.com board of directors page"
+        },
+        {
+          "contact_id": "CON-005",
+          "name": "Sunil Sodhani",
+          "role_title": "Company Secretary & Compliance Officer",
+          "email_dummy_demo_only": "sunil.sodhani@kopran-demo.io",
+          "decision_authority": "Medium",
+          "primary_action_contact": "No",
+          "mapped_business_unit": "Services",
+          "mapped_service_offering": "Managed / Compliance-Grade IT Services (Tertiary)",
+          "mapping_rationale": "Compliance officer role maps naturally to the compliance-grade managed-services recommendation (SIG-006), not to hardware or infra",
+          "tenure_or_context": "~11 years tenure",
+          "relevance_to_signal": "Filed the rights issue and GST disclosures (SIG-004, SIG-007)",
+          "contact_status": "[REAL PERSON - public company officer]",
+          "account_id": "ACC-001",
+          "email_outreach_status": "Not Started",
+          "linkedin_outreach_status": "Not Started",
+          "source": "simplywall.st / ScanX filings"
+        }
+      ],
+      "sequence": [
+        {
+          "touch_number": 1,
+          "day": 0,
+          "subject": "Congrats on the Kopran-KRLL merger clearance",
+          "body": "Saw the amalgamation scheme cleared on June 3rd - congratulations on getting that through. Mergers like this usually mean two IT stacks need to become one, fast...",
+          "tone_note": "Formal, relationship-first opener - leads with a genuine congratulations, not a pitch",
+          "send_status": "Sent",
+          "opened": "Yes",
+          "responded": "No",
+          "account_id": "ACC-001",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "touch_number": 2,
+          "day": 4,
+          "subject": "How other pharma mergers handled the IT consolidation crunch",
+          "body": "One thing we see consistently in pharma post-merger integrations is compliance risk if legacy hardware isn't standardized quickly...",
+          "tone_note": "Builds credibility through shared context, not urgency or pressure",
+          "send_status": "Sent",
+          "opened": "Yes",
+          "responded": "No",
+          "account_id": "ACC-001",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "touch_number": 3,
+          "day": 9,
+          "subject": "Quick 15 minutes on your infra roadmap?",
+          "body": "If IT consolidation planning is underway on your end, I'd love 15 minutes to understand where things stand...",
+          "tone_note": "Soft, low-pressure ask - explicitly offers to check back later rather than push",
+          "send_status": "Scheduled",
+          "opened": "N/A",
+          "responded": "N/A",
+          "account_id": "ACC-001",
+          "generated_by": "Claude (live API)"
+        }
+      ],
+      "alert": {
+        "top_signal_score": 82,
+        "threshold": 70,
+        "triggered": "YES",
+        "channel": "Slack #sales-alerts (mock)",
+        "alert_message": "High-intent account: Kopran Laboratories Limited - M&A / Corporate Restructuring (top signal score - see column B, human-validated). Suggested action: prioritize outreach this week.",
+        "account_id": "ACC-001"
+      },
+      "pipelineStage": "Engaged / Hot"
+    },
+    {
+      "id": "ACC-002",
+      "name": "Datum Cybertech India Private Limited",
+      "track": "Acquisition",
+      "engagementModel": "EvolvWorks runs outbound via a client-provided email ID (contract worker); qualified leads CC'd to the client team",
+      "profile": {
+        "industry": "IT Services - ECM, Cloud, Custom Software Development",
+        "founded": 2005,
+        "hq": "Hyderabad (Madhapur), Telangana, India",
+        "employees": "67 official (Feb 2024); 101-250 per trade directories",
+        "marketData": "Unlisted/private - no public market data",
+        "locations": "Registered office: Salarpuria Sattva Knowledge City, Hi-Tech City, Hyderabad",
+        "leadershipNotes": "Directors include Bonthula Venkata Aparna, Amar Venkata Bukkasagaram"
+      },
+      "brief": "Datum Cybertech India is a Hyderabad-based ECM/cloud/software services firm posting 69% YoY revenue growth and 120% YoY EBITDA growth on an official headcount of 67 - though directories list 101-250, consistent with fast, filing-outpacing growth. Serves an international client base (India, North America, Germany, Europe). Financial growth is the clearest signal; public hiring-board presence is limited.",
+      "supportingFacts": "69% YoY revenue growth, 120% YoY EBITDA growth (FY24) | Headcount gap: 67 official vs 101-250 directory-reported | International client base | No direct job postings found for this entity",
+      "signals": {
+        "included": [
+          {
+            "signal_id": "SIG-008",
+            "signal_type": "Rapid Growth / Scaling",
+            "signal_detail": "69% YoY revenue growth, 120% YoY EBITDA growth for FY ending 31 Mar 2024",
+            "date_or_period": "FY24",
+            "why_it_matters": "Fast-scaling IT services firms need to rapidly provision new-hire hardware and cloud capacity",
+            "signal_strength_score": 76,
+            "scored_by": "Gemini",
+            "source_link": "tracxn.com",
+            "account_id": "ACC-002",
+            "included_in_final_selection": "Yes",
+            "exclusion_reason": null
+          },
+          {
+            "signal_id": "SIG-009",
+            "signal_type": "Headcount Scaling Signal",
+            "signal_detail": "Official filing lists 67 employees (Feb 2024); trade directories independently report 101-250",
+            "date_or_period": "2024-2026",
+            "why_it_matters": "A gap this size signals headcount growing faster than annual filings capture",
+            "signal_strength_score": 58,
+            "scored_by": "Gemini",
+            "source_link": "zaubacorp.com vs salezshark.com",
+            "account_id": "ACC-002",
+            "included_in_final_selection": "Yes",
+            "exclusion_reason": null
+          },
+          {
+            "signal_id": "SIG-010",
+            "signal_type": "International / Cross-border Ops",
+            "signal_detail": "Diverse client base spanning India, North America, Germany, and Europe",
+            "date_or_period": "Ongoing",
+            "why_it_matters": "Cross-border delivery teams typically need standardized, remotely-manageable tooling",
+            "signal_strength_score": 45,
+            "scored_by": "Gemini",
+            "source_link": "indiamart.com (company profile)",
+            "account_id": "ACC-002",
+            "included_in_final_selection": "Yes",
+            "exclusion_reason": null
+          }
+        ],
+        "contextOnly": [
+          {
+            "signal_id": "SIG-011",
+            "signal_type": "Data Gap (flagged, not scored)",
+            "signal_detail": "No direct public job postings found for this legal entity as of Jul 2026 search",
+            "date_or_period": "As of Jul 2026",
+            "why_it_matters": "Flagged honestly rather than fabricated - this account leans on financial signals more",
+            "signal_strength_score": null,
+            "scored_by": "Gemini",
+            "source_link": "Naukri/Indeed/LinkedIn Jobs (searched, no results)",
+            "account_id": "ACC-002",
+            "included_in_final_selection": "Context Only",
+            "exclusion_reason": null
+          }
+        ],
+        "excluded": [
+          {
+            "signal_id": "SIG-014",
+            "signal_type": "Excluded - Low Specificity",
+            "signal_detail": "\"Top IT companies in Hyderabad\" listicle inclusion",
+            "date_or_period": "2025",
+            "why_it_matters": "Listicle inclusion is not a genuine intent signal - no underlying event",
+            "signal_strength_score": 18,
+            "scored_by": "Gemini",
+            "source_link": "aggregate directory scan",
+            "exclusion_reason": "Excluded by human review: listicle noise, not an event-based signal",
+            "account_id": "ACC-002",
+            "included_in_final_selection": "No"
+          }
+        ]
+      },
+      "humanReview": {
+        "ai_candidate_signals_detected": 5,
+        "human_selected_signals": 4,
+        "excluded_count": 1,
+        "reviewer_role": "GTM Analyst - Human Review",
+        "review_date": "2026-07-23",
+        "narrowing_criteria": "Kept signals tied to a discrete, verifiable, dated event with a credible public source. Excluded listicle inclusion with no underlying event.",
+        "account_id": "ACC-002"
+      },
+      "useCaseMapping": [
+        {
+          "priority": "Primary",
+          "lenovo_business_unit": "Workforce Solutions",
+          "service_offering": "Device-as-a-Service (TruScale)",
+          "signal_ids_referenced": "SIG-008, SIG-009",
+          "rationale": "69% revenue growth (SIG-008) plus a headcount gap between official filings and directory listings (SIG-009) is a hiring-growth signal - maps directly to Device-as-a-Service so new hires get provisioned devices without a lean team managing procurement one purchase at a time.",
+          "account_id": "ACC-002",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "priority": "Secondary",
+          "lenovo_business_unit": "Data Management",
+          "service_offering": "Data-Management-as-a-Service",
+          "signal_ids_referenced": "SIG-010",
+          "rationale": "An international client base spanning 4 regions (SIG-010) is a customer/user-acquisition signal - per our standard mapping logic, this routes to Data-Management-as-a-Service, since distributed client delivery at this scale typically strains in-house data governance and storage.",
+          "account_id": "ACC-002",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "priority": "Tertiary",
+          "lenovo_business_unit": "PCs / Hardware",
+          "service_offering": "Standard device fleet (direct)",
+          "signal_ids_referenced": "SIG-008",
+          "rationale": "Underlying the DaaS recommendation, a direct hardware refresh remains a fallback option if the client prefers ownership over a subscription model.",
+          "account_id": "ACC-002",
+          "generated_by": "Claude (live API)"
+        }
+      ],
+      "contacts": [
+        {
+          "contact_id": "CON-006",
+          "name": "Amar Venkata Bukkasagaram",
+          "role_title": "Founder & Chief Executive Officer",
+          "email_dummy_demo_only": "amar.b@datumcybertech-demo.io",
+          "decision_authority": "High",
+          "primary_action_contact": "Yes",
+          "mapped_business_unit": "Workforce Solutions",
+          "mapped_service_offering": "Device-as-a-Service / TruScale (Primary)",
+          "mapping_rationale": "Founder/CEO is the final decision-maker at this company size, and the growth-driven DaaS recommendation is the account's primary opportunity",
+          "tenure_or_context": "Co-founded 2004-2005; DIN 6517486",
+          "relevance_to_signal": "Final decision-maker at a company this size - PRIMARY contact overall",
+          "contact_status": "[REAL PERSON - public company officer]",
+          "account_id": "ACC-002",
+          "email_outreach_status": "Not Started",
+          "linkedin_outreach_status": "Not Started",
+          "source": "CBInsights executive data / MCA filing"
+        },
+        {
+          "contact_id": "CON-007",
+          "name": "Aparna Bonthula",
+          "role_title": "Co-Founder & Director",
+          "email_dummy_demo_only": "aparna.b@datumcybertech-demo.io",
+          "decision_authority": "Medium",
+          "primary_action_contact": "No",
+          "mapped_business_unit": "Data Management",
+          "mapped_service_offering": "Data-Management-as-a-Service (Secondary)",
+          "mapping_rationale": "As the registered client-facing contact point, likely closest to the international client relationships driving the data-management recommendation (SIG-010)",
+          "tenure_or_context": "Co-founded 2005; registered company contact point",
+          "relevance_to_signal": "Likely first point of engagement",
+          "contact_status": "[REAL PERSON - public company officer, title partially confirmed]",
+          "account_id": "ACC-002",
+          "email_outreach_status": "Not Started",
+          "linkedin_outreach_status": "Not Started",
+          "source": "MCA director filing / Tofler"
+        }
+      ],
+      "sequence": [
+        {
+          "touch_number": 1,
+          "day": 0,
+          "subject": "69% revenue growth - is your hardware keeping up?",
+          "body": "Impressive growth trajectory for Datum Cybertech this past year. Scaling IT services firms usually hit a hardware bottleneck before anyone notices...",
+          "tone_note": "Formal, relationship-first opener - leads with a genuine congratulations, not a pitch",
+          "send_status": "Sent",
+          "opened": "Yes",
+          "responded": "No",
+          "account_id": "ACC-002",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "touch_number": 2,
+          "day": 4,
+          "subject": "A lean way to scale delivery without over-hiring",
+          "body": "A lot of firms at your growth stage lean on workforce/AI services to extend what a small team can deliver...",
+          "tone_note": "Builds credibility through shared context, not urgency or pressure",
+          "send_status": "Scheduled",
+          "opened": "N/A",
+          "responded": "N/A",
+          "account_id": "ACC-002",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "touch_number": 3,
+          "day": 9,
+          "subject": "Worth 15 minutes?",
+          "body": "Happy to share how similar-stage firms have handled this. If it's useful, let's grab 15 minutes...",
+          "tone_note": "Soft, low-pressure ask - explicitly offers to check back later rather than push",
+          "send_status": "Draft",
+          "opened": "N/A",
+          "responded": "N/A",
+          "account_id": "ACC-002",
+          "generated_by": "Claude (live API)"
+        }
+      ],
+      "alert": {
+        "top_signal_score": 76,
+        "threshold": 70,
+        "triggered": "YES",
+        "channel": "Slack #sales-alerts (mock)",
+        "alert_message": "High-intent account: Datum Cybertech India Private Limited - Rapid Growth / Scaling (top signal score - see column B, human-validated). Suggested action: prioritize outreach this week.",
+        "account_id": "ACC-002"
+      },
+      "pipelineStage": "In Sequence"
+    }
+  ],
+  "retention": [
+    {
+      "id": "ACC-003",
+      "name": "Navis Software India Private Limited",
+      "track": "Retention",
+      "engagementModel": "Signals and pre-drafted emails delivered directly to the client's sales team, who already hold the relationship",
+      "profile": {
+        "industry": "Information Technology - Application Development (subsidiary of global port/terminal logistics software company Navis)",
+        "founded": 2021,
+        "hq": "Chennai, Tamil Nadu, India",
+        "employees": "~337 (Jul 2024 filing)",
+        "marketData": "Subsidiary of a foreign company - no independent public market data",
+        "locations": "Ascendas IT Park, Taramani, Chennai",
+        "leadershipNotes": "Subsidiary structure - India office leadership not independently disclosed"
+      },
+      "brief": null,
+      "supportingFacts": null,
+      "signals": {
+        "included": [
+          {
+            "signal_id": "SIG-015",
+            "signal_type": "Renewal / Expansion Window",
+            "signal_detail": "Steady EBITDA growth (+6.1% YoY) and stable ~337-person headcount at an established India subsidiary",
+            "date_or_period": "FY24-25",
+            "why_it_matters": "A mature, stable operation is a natural fleet-refresh/renewal conversation, not a discovery play",
+            "signal_strength_score": 50,
+            "scored_by": "Gemini",
+            "source_link": "zaubacorp.com (MCA filing)",
+            "account_id": "ACC-003",
+            "included_in_final_selection": "Yes",
+            "exclusion_reason": null
+          }
+        ],
+        "contextOnly": [],
+        "excluded": [
+          {
+            "signal_id": "SIG-016",
+            "signal_type": "Excluded - Low Specificity",
+            "signal_detail": "Generic \"IT parks in Chennai\" directory listing mentioning the building, not the company",
+            "date_or_period": "2025",
+            "why_it_matters": "Building-level directory noise, not company-specific",
+            "signal_strength_score": 12,
+            "scored_by": "Gemini",
+            "source_link": "aggregate directory scan",
+            "exclusion_reason": "Excluded by human review: not company-specific",
+            "account_id": "ACC-003",
+            "included_in_final_selection": "No"
+          }
+        ]
+      },
+      "humanReview": {
+        "ai_candidate_signals_detected": 2,
+        "human_selected_signals": 1,
+        "excluded_count": 1,
+        "reviewer_role": "GTM Analyst - Human Review",
+        "review_date": "2026-07-23",
+        "narrowing_criteria": "Retention account - lighter review since discovery isn't needed. Kept the one signal tied to a verifiable financial filing; excluded a building-directory listing with no company relevance.",
+        "account_id": "ACC-003"
+      },
+      "useCaseMapping": [
+        {
+          "priority": "Primary",
+          "lenovo_business_unit": "PCs / Hardware",
+          "service_offering": "Fleet refresh (direct)",
+          "signal_ids_referenced": "SIG-015",
+          "rationale": "An established, stable subsidiary with steady EBITDA growth is a natural fit for a routine hardware refresh conversation timed to their planning cycle - not a discovery play.",
+          "account_id": "ACC-003",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "priority": "Secondary",
+          "lenovo_business_unit": "Infrastructure Solutions",
+          "service_offering": "Incremental capacity add-on",
+          "signal_ids_referenced": "SIG-015",
+          "rationale": "As the India office scales with its parent company's roadmap, incremental infrastructure capacity is a natural secondary conversation alongside the fleet refresh.",
+          "account_id": "ACC-003",
+          "generated_by": "Claude (live API)"
+        }
+      ],
+      "contacts": [
+        {
+          "contact_id": "CON-008",
+          "name": "IT Manager (existing relationship)",
+          "role_title": "IT Manager",
+          "email_dummy_demo_only": "it.manager@navissoftware-demo.io",
+          "decision_authority": "Medium",
+          "primary_action_contact": "Yes",
+          "mapped_business_unit": "PCs / Hardware",
+          "mapped_service_offering": "Fleet refresh, direct (Primary)",
+          "mapping_rationale": "The technical decision-maker for a routine hardware refresh conversation - the account's primary recommendation",
+          "tenure_or_context": "Existing point of contact per account history",
+          "relevance_to_signal": "Primary contact - already known relationship, most relevant to fleet-refresh signal (SIG-015)",
+          "contact_status": "[EXISTING - confirm current before outreach]",
+          "account_id": "ACC-003",
+          "email_outreach_status": "Not Started",
+          "linkedin_outreach_status": "Not Started",
+          "source": "Account history"
+        },
+        {
+          "contact_id": "CON-009",
+          "name": "Site/Office Lead, Chennai",
+          "role_title": "Site Lead",
+          "email_dummy_demo_only": "site.lead@navissoftware-demo.io",
+          "decision_authority": "Medium",
+          "primary_action_contact": "No",
+          "mapped_business_unit": "Infrastructure Solutions",
+          "mapped_service_offering": "Incremental capacity add-on (Secondary)",
+          "mapping_rationale": "Owns local office capacity/expansion decisions - the natural owner of the secondary infrastructure-capacity recommendation",
+          "tenure_or_context": "Existing point of contact per account history",
+          "relevance_to_signal": "Owns local office expansion/capacity decisions",
+          "contact_status": "[EXISTING - confirm current before outreach]",
+          "account_id": "ACC-003",
+          "email_outreach_status": "Not Started",
+          "linkedin_outreach_status": "Not Started",
+          "source": "Account history"
+        }
+      ],
+      "sequence": [
+        {
+          "touch_number": 1,
+          "day": 0,
+          "subject": "Checking in on Navis' hardware refresh timeline",
+          "body": "Hope things are going well at the Chennai office. Wanted to check in ahead of your next planning cycle - is a hardware refresh or expansion on the roadmap for the team this year?",
+          "tone_note": "Warm relationship check-in - appropriate for an existing, known account",
+          "send_status": "Not Sent (Demo)",
+          "opened": "N/A",
+          "responded": "N/A",
+          "account_id": "ACC-003",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "touch_number": 2,
+          "day": 4,
+          "subject": "A few options worth a look",
+          "body": "Following up with a couple of configurations that tend to fit teams like yours well, especially if headcount continues to grow steadily.",
+          "tone_note": "Practical, no-pressure follow-up",
+          "send_status": "Not Sent (Demo)",
+          "opened": "N/A",
+          "responded": "N/A",
+          "account_id": "ACC-003",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "touch_number": 3,
+          "day": 9,
+          "subject": "Still here when it's useful",
+          "body": "No pressure on timing - just wanted to stay on your radar for whenever the refresh conversation comes up internally.",
+          "tone_note": "Explicit no-pressure close - protects the existing relationship",
+          "send_status": "Not Sent (Demo)",
+          "opened": "N/A",
+          "responded": "N/A",
+          "account_id": "ACC-003",
+          "generated_by": "Claude (live API)"
+        }
+      ],
+      "alert": {
+        "top_signal_score": 50,
+        "threshold": 70,
+        "triggered": "NO",
+        "channel": "None - nurture only",
+        "alert_message": "Navis Software India Private Limited - Renewal / Expansion Window did not clear the alert threshold. No urgent alert - continue on the standard nurture sequence.",
+        "account_id": "ACC-003"
+      },
+      "pipelineStage": "Nurture Active"
+    },
+    {
+      "id": "ACC-004",
+      "name": "Arch Protection Chemicals Private Limited",
+      "track": "Retention",
+      "engagementModel": "Signals and pre-drafted emails delivered directly to the client's sales team, who already hold the relationship",
+      "profile": {
+        "industry": "Specialty Chemicals (subsidiary of Arxada/Lonza - Swiss specialty chemicals group)",
+        "founded": 2010,
+        "hq": "Mumbai, Maharashtra, India (Powai)",
+        "employees": "~33 (2025)",
+        "marketData": "Subsidiary of a foreign company - no independent public market data",
+        "locations": "Powai, Mumbai",
+        "leadershipNotes": "Subsidiary structure - India office leadership not independently disclosed"
+      },
+      "brief": null,
+      "supportingFacts": null,
+      "signals": {
+        "included": [
+          {
+            "signal_id": "SIG-017",
+            "signal_type": "Cost-Consolidation Watch",
+            "signal_detail": "Reported 36.3% net sales decline in 2025 alongside a small, stable 33-person team",
+            "date_or_period": "2025",
+            "why_it_matters": "A revenue dip at an existing account is a retention-risk signal - the right move is a check-in, not an upsell push",
+            "signal_strength_score": 45,
+            "scored_by": "Gemini",
+            "source_link": "EMIS company report",
+            "account_id": "ACC-004",
+            "included_in_final_selection": "Yes",
+            "exclusion_reason": null
+          }
+        ],
+        "contextOnly": [],
+        "excluded": [
+          {
+            "signal_id": "SIG-018",
+            "signal_type": "Excluded - Low Specificity",
+            "signal_detail": "Generic \"specialty chemicals sector outlook\" article mentioning the parent group only, not this entity",
+            "date_or_period": "2025",
+            "why_it_matters": "Parent-group-level mention, not specific to the India subsidiary",
+            "signal_strength_score": 10,
+            "scored_by": "Gemini",
+            "source_link": "industry trade press (aggregate scan)",
+            "exclusion_reason": "Excluded by human review: not entity-specific",
+            "account_id": "ACC-004",
+            "included_in_final_selection": "No"
+          }
+        ]
+      },
+      "humanReview": {
+        "ai_candidate_signals_detected": 2,
+        "human_selected_signals": 1,
+        "excluded_count": 1,
+        "reviewer_role": "GTM Analyst - Human Review",
+        "review_date": "2026-07-23",
+        "narrowing_criteria": "Retention account - lighter review since discovery isn't needed. Kept the one signal tied to a verifiable financial report; excluded a parent-group-level article not specific to this entity.",
+        "account_id": "ACC-004"
+      },
+      "useCaseMapping": [
+        {
+          "priority": "Primary",
+          "lenovo_business_unit": "Services",
+          "service_offering": "Workforce/AI cost-efficiency services",
+          "signal_ids_referenced": "SIG-017",
+          "rationale": "A small team under revenue pressure (36.3% decline) is a poor fit for a hardware upsell right now; workforce/AI services framed as a cost-efficiency lever is the more credible, retention-safe angle.",
+          "account_id": "ACC-004",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "priority": "Secondary",
+          "lenovo_business_unit": "PCs / Hardware",
+          "service_offering": "As-needed replacement only",
+          "signal_ids_referenced": "SIG-017",
+          "rationale": "Given the revenue pressure, hardware should stay as-needed and reactive rather than a proactive pitch, to protect the relationship rather than risk over-selling.",
+          "account_id": "ACC-004",
+          "generated_by": "Claude (live API)"
+        }
+      ],
+      "contacts": [
+        {
+          "contact_id": "CON-010",
+          "name": "Site Lead / Facilities Manager (existing relationship)",
+          "role_title": "Facilities Manager",
+          "email_dummy_demo_only": "site.lead@archprotection-demo.io",
+          "decision_authority": "Medium",
+          "primary_action_contact": "Yes",
+          "mapped_business_unit": "Services",
+          "mapped_service_offering": "Workforce/AI cost-efficiency services (Primary)",
+          "mapping_rationale": "Facilities/site lead is the natural owner of a cost-efficiency services conversation given the account's revenue-pressure signal (SIG-017)",
+          "tenure_or_context": "Existing point of contact per account history",
+          "relevance_to_signal": "Primary contact - already known relationship, most relevant to cost-consolidation signal (SIG-017)",
+          "contact_status": "[EXISTING - confirm current before outreach]",
+          "account_id": "ACC-004",
+          "email_outreach_status": "Not Started",
+          "linkedin_outreach_status": "Not Started",
+          "source": "Account history"
+        },
+        {
+          "contact_id": "CON-011",
+          "name": "Regional Procurement Contact (Arxada/Lonza group)",
+          "role_title": "Procurement Manager",
+          "email_dummy_demo_only": "procurement@archprotection-demo.io",
+          "decision_authority": "Low",
+          "primary_action_contact": "No",
+          "mapped_business_unit": "PCs / Hardware",
+          "mapped_service_offering": "As-needed replacement only (Secondary)",
+          "mapping_rationale": "Procurement owns any purchase order that does happen, even if it stays reactive/as-needed rather than proactive",
+          "tenure_or_context": "Existing point of contact per account history",
+          "relevance_to_signal": "May coordinate broader group purchasing decisions",
+          "contact_status": "[EXISTING - confirm current before outreach]",
+          "account_id": "ACC-004",
+          "email_outreach_status": "Not Started",
+          "linkedin_outreach_status": "Not Started",
+          "source": "Account history"
+        }
+      ],
+      "sequence": [
+        {
+          "touch_number": 1,
+          "day": 0,
+          "subject": "Checking in - how's the current setup working for the team?",
+          "body": "It's been a while - wanted to check in on how things are going with your current setup and whether there's anything the team needs support with this quarter.",
+          "tone_note": "Pure relationship check-in - no pitch at all, appropriate given the revenue-pressure signal",
+          "send_status": "Not Sent (Demo)",
+          "opened": "N/A",
+          "responded": "N/A",
+          "account_id": "ACC-004",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "touch_number": 2,
+          "day": 4,
+          "subject": "A lighter-weight option worth mentioning",
+          "body": "Given a leaner team size, some accounts in a similar spot have found value in workforce/AI service add-ons that reduce manual overhead without new hardware spend.",
+          "tone_note": "Cost-efficiency framing, not an upsell - matches the retention-safe positioning",
+          "send_status": "Not Sent (Demo)",
+          "opened": "N/A",
+          "responded": "N/A",
+          "account_id": "ACC-004",
+          "generated_by": "Claude (live API)"
+        },
+        {
+          "touch_number": 3,
+          "day": 9,
+          "subject": "Just here if useful",
+          "body": "No urgency at all - just wanted to stay available if priorities shift this year.",
+          "tone_note": "Explicit no-urgency close - protects the relationship given the account's revenue pressure",
+          "send_status": "Not Sent (Demo)",
+          "opened": "N/A",
+          "responded": "N/A",
+          "account_id": "ACC-004",
+          "generated_by": "Claude (live API)"
+        }
+      ],
+      "alert": {
+        "top_signal_score": 45,
+        "threshold": 70,
+        "triggered": "NO",
+        "channel": "None - nurture only",
+        "alert_message": "Arch Protection Chemicals Private Limited - Cost-Consolidation Watch did not clear the alert threshold. No urgent alert - continue on the standard nurture sequence.",
+        "account_id": "ACC-004"
+      },
+      "pipelineStage": "Nurture Active"
+    }
+  ],
+  "toneComparison": [
+    {
+      "comparison_point": "Opening line",
+      "generic_approach_avoid": "\"Hi, quick question - got 15 min this week?\"",
+      "our_approach_kopran_example": "\"Saw the amalgamation scheme cleared on June 3rd - congratulations on getting that through.\""
+    },
+    {
+      "comparison_point": "Tone",
+      "generic_approach_avoid": "Transactional, assumes familiarity that doesn't exist yet",
+      "our_approach_kopran_example": "Formal, relationship-first - acknowledges a specific real achievement before asking for anything"
+    },
+    {
+      "comparison_point": "Ask",
+      "generic_approach_avoid": "Direct calendar link, immediate pressure to book",
+      "our_approach_kopran_example": "Soft, low-pressure - offers a conversation, not a meeting-link demand"
+    },
+    {
+      "comparison_point": "Follow-up framing",
+      "generic_approach_avoid": "\"Just following up!\" / \"Bumping this to the top of your inbox\"",
+      "our_approach_kopran_example": "Adds new, relevant context each time (a case reference, a specific shared risk) rather than just nudging"
+    },
+    {
+      "comparison_point": "Close (if no response)",
+      "generic_approach_avoid": "Repeated follow-ups, escalating urgency",
+      "our_approach_kopran_example": "\"If timing's off, no worries, I'll check back in a quarter.\" - respects the relationship over the sale"
+    }
+  ]
+}

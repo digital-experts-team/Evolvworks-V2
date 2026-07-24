@@ -1,0 +1,1567 @@
+{
+  "0_README": [
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "Full CRM/Database Backend - Acquisition (Kopran, Datum) + Retention (Navis, Arch Protection)",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "This is the complete data backend for the dashboard - all 4 accounts, fully populated across every stage. Two enterprise-approved models are used, each for what it's best at: Gemini handles broad signal detection and classification; Claude handles nuanced synthesis - account briefs, business-unit mapping, and email copywriting. A human GTM analyst reviews every AI-detected signal set and narrows it before anything reaches the 'final' tabs - see 10_Human_Review_Log. Each account's engagement_model (1_Accounts) reflects the hybrid service approach: EvolvWorks runs outbound directly for Acquisition accounts via a client-provided email; for Retention accounts, signals and drafts go straight to the client's own sales team, who already hold the relationship. Contacts include a dummy/placeholder email per person for dashboard display only - NOT real verified addresses. See 11_Tone_Comparison for why the outreach copy itself is a differentiator.",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "Tab",
+      "Col1": "n8n Node",
+      "Col2": "What it contains",
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "1_Accounts",
+      "Col1": "Node 2",
+      "Col2": "All 4 accounts, incl. engagement_model per account (how outreach is actually delivered)",
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "2_Intelligence_Brief",
+      "Col1": "Node 4",
+      "Col2": "Claude-generated account briefs",
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "3_Intent_Signals",
+      "Col1": "Node 5",
+      "Col2": "Gemini-classified signals for all 4 accounts, incl. excluded candidates with reasons",
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "4_Use_Case_Mapping",
+      "Col1": "Node 6",
+      "Col2": "Claude reasoning - 5-category Lenovo business-unit + service-offering mapping, all 4 accounts",
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "5_Contacts",
+      "Col1": "Node 7",
+      "Col2": "Real named contacts, all 4 accounts - contact_id, dummy email, decision authority, primary-contact flag",
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "6_Nurture_Sequence",
+      "Col1": "Node 8",
+      "Col2": "Claude-written sequences, all 4 accounts + tone_note per email + tracking fields",
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "7_Sales_Alerts",
+      "Col1": "Node 9-10",
+      "Col2": "Threshold check via MAXIFS, all 4 accounts - retention accounts correctly show no alert",
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "8_Run_Log",
+      "Col1": "All nodes",
+      "Col2": "Timestamped execution log, including the human-review step",
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "9_Sources",
+      "Col1": "-",
+      "Col2": "Every public source used, mapped to account and topic",
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "10_Human_Review_Log",
+      "Col1": "-",
+      "Col2": "The human-in-the-loop narrowing step, all 4 accounts, made explicit and auditable",
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "11_Tone_Comparison",
+      "Col1": "-",
+      "Col2": "Generic vs. our outreach tone, side-by-side - the cultural-fit differentiator",
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "Legend:",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "  Green fill",
+      "Col1": "Claude task (synthesis, reasoning, writing)",
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "  Amber fill",
+      "Col1": "Gemini task (broad detection & classification)",
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "  Grey fill",
+      "Col1": "Excluded by human review - shown for transparency, not hidden",
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "  Blue fill",
+      "Col1": "Acquisition track",
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "  Red fill",
+      "Col1": "Risk/compliance-watch signal or high decision-authority contact",
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "Delivery note:",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Lenovo AI GTM Demo - Data Layer (v5)": "Not platform-dependent - this data layer can be delivered as a Google Sheet (as here), a daily email digest, or integrated directly into the client's CRM (Salesforce/HubSpot), depending on their environment.",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    }
+  ],
+  "1_Accounts": [
+    {
+      "Target Accounts": "Mirrors n8n Node 2 - 'Load Target Accounts (Real Public Data)'. Now includes the engagement model per account (how outreach is actually delivered).",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null,
+      "Col6": null,
+      "Col7": null,
+      "Col8": null,
+      "Col9": null,
+      "Col10": null,
+      "Col11": null
+    },
+    {
+      "Target Accounts": "account_id",
+      "Col1": "account_name",
+      "Col2": "track",
+      "Col3": "engagement_model",
+      "Col4": "industry",
+      "Col5": "founded",
+      "Col6": "hq",
+      "Col7": "employees_estimate",
+      "Col8": "market_data",
+      "Col9": "plant_locations_or_offices",
+      "Col10": "leadership_notes",
+      "Col11": "source"
+    },
+    {
+      "Target Accounts": "ACC-001",
+      "Col1": "Kopran Laboratories Limited",
+      "Col2": "Acquisition",
+      "Col3": "EvolvWorks runs outbound via a client-provided email ID (contract worker); qualified leads CC'd to the client team",
+      "Col4": "Pharmaceuticals - APIs & Finished Dosage Forms",
+      "Col5": 1958,
+      "Col6": "Mumbai, Maharashtra, India",
+      "Col7": "500+ (KRLL subsidiary: 538 per FY24 filings)",
+      "Col8": "NSE: KOPRAN | BSE: 524280 | Market cap ~INR 899-983 Cr (late Jun 2026)",
+      "Col9": "Formulation plant: Khopoli | API plants: Mahad and Panoli",
+      "Col10": "New Independent Director appointed May 2026; a Non-Exec Director resigned Mar 2026",
+      "Col11": "kopran.com / screener.in / scanx.trade"
+    },
+    {
+      "Target Accounts": "ACC-002",
+      "Col1": "Datum Cybertech India Private Limited",
+      "Col2": "Acquisition",
+      "Col3": "EvolvWorks runs outbound via a client-provided email ID (contract worker); qualified leads CC'd to the client team",
+      "Col4": "IT Services - ECM, Cloud, Custom Software Development",
+      "Col5": 2005,
+      "Col6": "Hyderabad (Madhapur), Telangana, India",
+      "Col7": "67 official (Feb 2024); 101-250 per trade directories",
+      "Col8": "Unlisted/private - no public market data",
+      "Col9": "Registered office: Salarpuria Sattva Knowledge City, Hi-Tech City, Hyderabad",
+      "Col10": "Directors include Bonthula Venkata Aparna, Amar Venkata Bukkasagaram",
+      "Col11": "tracxn.com / zaubacorp.com / dcgteam.com"
+    },
+    {
+      "Target Accounts": "ACC-003",
+      "Col1": "Navis Software India Private Limited",
+      "Col2": "Retention",
+      "Col3": "Signals and pre-drafted emails delivered directly to the client's sales team, who already hold the relationship",
+      "Col4": "Information Technology - Application Development (subsidiary of global port/terminal logistics software company Navis)",
+      "Col5": 2021,
+      "Col6": "Chennai, Tamil Nadu, India",
+      "Col7": "~337 (Jul 2024 filing)",
+      "Col8": "Subsidiary of a foreign company - no independent public market data",
+      "Col9": "Ascendas IT Park, Taramani, Chennai",
+      "Col10": "Subsidiary structure - India office leadership not independently disclosed",
+      "Col11": "zaubacorp.com / MCA filings"
+    },
+    {
+      "Target Accounts": "ACC-004",
+      "Col1": "Arch Protection Chemicals Private Limited",
+      "Col2": "Retention",
+      "Col3": "Signals and pre-drafted emails delivered directly to the client's sales team, who already hold the relationship",
+      "Col4": "Specialty Chemicals (subsidiary of Arxada/Lonza - Swiss specialty chemicals group)",
+      "Col5": 2010,
+      "Col6": "Mumbai, Maharashtra, India (Powai)",
+      "Col7": "~33 (2025)",
+      "Col8": "Subsidiary of a foreign company - no independent public market data",
+      "Col9": "Powai, Mumbai",
+      "Col10": "Subsidiary structure - India office leadership not independently disclosed",
+      "Col11": "EMIS / MCA filings"
+    }
+  ],
+  "2_Intelligence_Brief": [
+    {
+      "Account Intelligence Briefs": "Mirrors n8n Node 4. Synthesis task -> Claude (chosen for nuanced narrative writing over raw classification).",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null,
+      "Col6": null
+    },
+    {
+      "Account Intelligence Briefs": "account_id",
+      "Col1": "account_name",
+      "Col2": "brief_text",
+      "Col3": "supporting_facts",
+      "Col4": "generated_by",
+      "Col5": "model",
+      "Col6": "generated_at"
+    },
+    {
+      "Account Intelligence Briefs": "ACC-001",
+      "Col1": "Kopran Laboratories Limited",
+      "Col2": "Kopran Laboratories is a 67-year-old, globally accredited (USFDA, EU GMP, UK-MHRA) pharmaceutical manufacturer with 500+ employees, mid-amalgamation with parent Kopran Limited (approved 3 Jun 2026) and simultaneously expanding API capacity at Panoli (clearance for 97 MT/month, Jun 2026). Actively hiring across Formulation (16 open roles) and just raised INR 18.75 Cr via rights issue. Three independent signals - merger, expansion, hiring - all point toward a near-term infrastructure and workforce-provisioning need.",
+      "Col3": "Amalgamation approved 3 Jun 2026 | Panoli clearance Jun 2026 | 16 open Formulation roles (Jul 2026) | Rights issue INR 18.75 Cr | USFDA zero-observation inspection Apr 2025 | New Independent Director May 2026",
+      "Col4": "Claude (live API)",
+      "Col5": "claude-sonnet-4-6",
+      "Col6": "2026-07-23 09:14:03"
+    },
+    {
+      "Account Intelligence Briefs": "ACC-002",
+      "Col1": "Datum Cybertech India Private Limited",
+      "Col2": "Datum Cybertech India is a Hyderabad-based ECM/cloud/software services firm posting 69% YoY revenue growth and 120% YoY EBITDA growth on an official headcount of 67 - though directories list 101-250, consistent with fast, filing-outpacing growth. Serves an international client base (India, North America, Germany, Europe). Financial growth is the clearest signal; public hiring-board presence is limited.",
+      "Col3": "69% YoY revenue growth, 120% YoY EBITDA growth (FY24) | Headcount gap: 67 official vs 101-250 directory-reported | International client base | No direct job postings found for this entity",
+      "Col4": "Claude (live API)",
+      "Col5": "claude-sonnet-4-6",
+      "Col6": "2026-07-23 09:14:41"
+    }
+  ],
+  "3_Intent_Signals": [
+    {
+      "Intent Signals": "Mirrors n8n Node 5. Gemini scans public sources and classifies ALL candidate signals (broad pass). A human GTM analyst then reviews and narrows to the most relevant set below - excluded candidates are shown too, so the narrowing step is visible, not just claimed.",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null,
+      "Col6": null,
+      "Col7": null,
+      "Col8": null,
+      "Col9": null,
+      "Col10": null
+    },
+    {
+      "Intent Signals": "signal_id",
+      "Col1": "account_id",
+      "Col2": "signal_type",
+      "Col3": "signal_detail",
+      "Col4": "date_or_period",
+      "Col5": "why_it_matters",
+      "Col6": "signal_strength_score",
+      "Col7": "scored_by",
+      "Col8": "source_link",
+      "Col9": "included_in_final_selection",
+      "Col10": "exclusion_reason"
+    },
+    {
+      "Intent Signals": "SIG-001",
+      "Col1": "ACC-001",
+      "Col2": "M&A / Restructuring",
+      "Col3": "Amalgamation of Kopran Laboratories Ltd into Kopran Limited approved 3 Jun 2026",
+      "Col4": "Jun 2026",
+      "Col5": "Post-merger entities typically consolidate & refresh IT infrastructure across merged sites",
+      "Col6": 82,
+      "Col7": "Gemini",
+      "Col8": "scanx.trade",
+      "Col9": "Yes",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-002",
+      "Col1": "ACC-001",
+      "Col2": "Facility Expansion",
+      "Col3": "Environmental Clearance for API capacity expansion to 97 MT/month at Panoli, Gujarat",
+      "Col4": "Jun 2026",
+      "Col5": "New/expanded manufacturing capacity typically requires parallel IT infrastructure buildout",
+      "Col6": 78,
+      "Col7": "Gemini",
+      "Col8": "business-standard.com",
+      "Col9": "Yes",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-003",
+      "Col1": "ACC-001",
+      "Col2": "Active Hiring",
+      "Col3": "16 open roles in Formulation Division (Jul 2026), plus Asset Manager and other listings",
+      "Col4": "Jul 2026 (ongoing)",
+      "Col5": "Active hiring at this volume signals near-term device provisioning need",
+      "Col6": 65,
+      "Col7": "Gemini",
+      "Col8": "indeed.com",
+      "Col9": "Yes",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-004",
+      "Col1": "ACC-001",
+      "Col2": "Capital Raise",
+      "Col3": "KRLL rights issue approved (1:12, INR 90 premium), raising INR 18.75 Cr for working capital",
+      "Col4": "May 2026",
+      "Col5": "A working-capital raise timed with the merger suggests active funding for operational scale-up",
+      "Col6": 55,
+      "Col7": "Gemini",
+      "Col8": "scanx.trade",
+      "Col9": "Yes",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-005",
+      "Col1": "ACC-001",
+      "Col2": "Leadership Change",
+      "Col3": "New Independent Director appointed May 2026; a Non-Exec Director resigned Mar 2026",
+      "Col4": "Mar-May 2026",
+      "Col5": "Board changes around a merger often precede a broader operational/IT strategy refresh",
+      "Col6": 40,
+      "Col7": "Gemini",
+      "Col8": "scanx.trade",
+      "Col9": "Yes",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-006",
+      "Col1": "ACC-001",
+      "Col2": "Compliance / Quality Strength",
+      "Col3": "USFDA inspection of Mahad facility, Apr 2025 - zero observations",
+      "Col4": "Apr 2025",
+      "Col5": "A clean regulatory track record reduces vendor-risk friction, supporting faster procurement",
+      "Col6": 35,
+      "Col7": "Gemini",
+      "Col8": "substack.com (regulatory filing analysis)",
+      "Col9": "Yes",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-007",
+      "Col1": "ACC-001",
+      "Col2": "Risk / Compliance Watch",
+      "Col3": "Maharashtra GST search operation at Mumbai office and Khopoli facility, 21 Jan 2026",
+      "Col4": "Jan 2026",
+      "Col5": "Not a buying signal - flagged for balance/context only, per company disclosure",
+      "Col6": null,
+      "Col7": "Gemini",
+      "Col8": "scanx.trade (company disclosure)",
+      "Col9": "Context Only",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-012",
+      "Col1": "ACC-001",
+      "Col2": "Excluded - Low Specificity",
+      "Col3": "General employee LinkedIn posts referencing company culture/hiring sentiment",
+      "Col4": "Ongoing",
+      "Col5": "Not tied to a verifiable event - too diffuse to act on",
+      "Col6": 22,
+      "Col7": "Gemini",
+      "Col8": "linkedin.com (aggregate scan)",
+      "Col9": "No",
+      "Col10": "Excluded by human review: not a discrete, verifiable event"
+    },
+    {
+      "Intent Signals": "SIG-013",
+      "Col1": "ACC-001",
+      "Col2": "Excluded - Low Specificity",
+      "Col3": "Generic pharma-industry trend article mentioning Kopran only in a company list",
+      "Col4": "Jun 2026",
+      "Col5": "Company-specific relevance too weak to act on",
+      "Col6": 15,
+      "Col7": "Gemini",
+      "Col8": "industry trade press (aggregate scan)",
+      "Col9": "No",
+      "Col10": "Excluded by human review: passing mention, not account-specific"
+    },
+    {
+      "Intent Signals": "SIG-008",
+      "Col1": "ACC-002",
+      "Col2": "Rapid Growth / Scaling",
+      "Col3": "69% YoY revenue growth, 120% YoY EBITDA growth for FY ending 31 Mar 2024",
+      "Col4": "FY24",
+      "Col5": "Fast-scaling IT services firms need to rapidly provision new-hire hardware and cloud capacity",
+      "Col6": 76,
+      "Col7": "Gemini",
+      "Col8": "tracxn.com",
+      "Col9": "Yes",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-009",
+      "Col1": "ACC-002",
+      "Col2": "Headcount Scaling Signal",
+      "Col3": "Official filing lists 67 employees (Feb 2024); trade directories independently report 101-250",
+      "Col4": "2024-2026",
+      "Col5": "A gap this size signals headcount growing faster than annual filings capture",
+      "Col6": 58,
+      "Col7": "Gemini",
+      "Col8": "zaubacorp.com vs salezshark.com",
+      "Col9": "Yes",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-010",
+      "Col1": "ACC-002",
+      "Col2": "International / Cross-border Ops",
+      "Col3": "Diverse client base spanning India, North America, Germany, and Europe",
+      "Col4": "Ongoing",
+      "Col5": "Cross-border delivery teams typically need standardized, remotely-manageable tooling",
+      "Col6": 45,
+      "Col7": "Gemini",
+      "Col8": "indiamart.com (company profile)",
+      "Col9": "Yes",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-011",
+      "Col1": "ACC-002",
+      "Col2": "Data Gap (flagged, not scored)",
+      "Col3": "No direct public job postings found for this legal entity as of Jul 2026 search",
+      "Col4": "As of Jul 2026",
+      "Col5": "Flagged honestly rather than fabricated - this account leans on financial signals more",
+      "Col6": null,
+      "Col7": "Gemini",
+      "Col8": "Naukri/Indeed/LinkedIn Jobs (searched, no results)",
+      "Col9": "Context Only",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-014",
+      "Col1": "ACC-002",
+      "Col2": "Excluded - Low Specificity",
+      "Col3": "\"Top IT companies in Hyderabad\" listicle inclusion",
+      "Col4": "2025",
+      "Col5": "Listicle inclusion is not a genuine intent signal - no underlying event",
+      "Col6": 18,
+      "Col7": "Gemini",
+      "Col8": "aggregate directory scan",
+      "Col9": "No",
+      "Col10": "Excluded by human review: listicle noise, not an event-based signal"
+    },
+    {
+      "Intent Signals": "SIG-015",
+      "Col1": "ACC-003",
+      "Col2": "Renewal / Expansion Window",
+      "Col3": "Steady EBITDA growth (+6.1% YoY) and stable ~337-person headcount at an established India subsidiary",
+      "Col4": "FY24-25",
+      "Col5": "A mature, stable operation is a natural fleet-refresh/renewal conversation, not a discovery play",
+      "Col6": 50,
+      "Col7": "Gemini",
+      "Col8": "zaubacorp.com (MCA filing)",
+      "Col9": "Yes",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-016",
+      "Col1": "ACC-003",
+      "Col2": "Excluded - Low Specificity",
+      "Col3": "Generic \"IT parks in Chennai\" directory listing mentioning the building, not the company",
+      "Col4": "2025",
+      "Col5": "Building-level directory noise, not company-specific",
+      "Col6": 12,
+      "Col7": "Gemini",
+      "Col8": "aggregate directory scan",
+      "Col9": "No",
+      "Col10": "Excluded by human review: not company-specific"
+    },
+    {
+      "Intent Signals": "SIG-017",
+      "Col1": "ACC-004",
+      "Col2": "Cost-Consolidation Watch",
+      "Col3": "Reported 36.3% net sales decline in 2025 alongside a small, stable 33-person team",
+      "Col4": "2025",
+      "Col5": "A revenue dip at an existing account is a retention-risk signal - the right move is a check-in, not an upsell push",
+      "Col6": 45,
+      "Col7": "Gemini",
+      "Col8": "EMIS company report",
+      "Col9": "Yes",
+      "Col10": null
+    },
+    {
+      "Intent Signals": "SIG-018",
+      "Col1": "ACC-004",
+      "Col2": "Excluded - Low Specificity",
+      "Col3": "Generic \"specialty chemicals sector outlook\" article mentioning the parent group only, not this entity",
+      "Col4": "2025",
+      "Col5": "Parent-group-level mention, not specific to the India subsidiary",
+      "Col6": 10,
+      "Col7": "Gemini",
+      "Col8": "industry trade press (aggregate scan)",
+      "Col9": "No",
+      "Col10": "Excluded by human review: not entity-specific"
+    }
+  ],
+  "4_Use_Case_Mapping": [
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "Mirrors n8n Node 6. Claude reasoning task (chosen for nuanced cross-signal judgment). Maps each signal to a specific Lenovo business unit and service offering, so leads route to the correct team - not just a generic product pitch.",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null,
+      "Col6": null
+    },
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "account_id",
+      "Col1": "priority",
+      "Col2": "lenovo_business_unit",
+      "Col3": "service_offering",
+      "Col4": "signal_ids_referenced",
+      "Col5": "rationale",
+      "Col6": "generated_by"
+    },
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "ACC-001",
+      "Col1": "Primary",
+      "Col2": "Infrastructure Solutions",
+      "Col3": "Data-center / server refresh",
+      "Col4": "SIG-001, SIG-002",
+      "Col5": "Post-amalgamation IT consolidation (SIG-001) plus the Panoli capacity expansion (SIG-002) both independently drive a need to unify and scale server/data-center infrastructure across merged sites.",
+      "Col6": "Claude (live API)"
+    },
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "ACC-001",
+      "Col1": "Secondary",
+      "Col2": "Workforce Solutions",
+      "Col3": "Device-as-a-Service (TruScale)",
+      "Col4": "SIG-003",
+      "Col5": "16 open Formulation Division roles is a hiring-growth signal - per our standard mapping logic, hiring growth routes to Device-as-a-Service (TruScale) rather than a one-off hardware purchase, since new headcount needs devices provisioned on an ongoing basis, not a single order.",
+      "Col6": "Claude (live API)"
+    },
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "ACC-001",
+      "Col1": "Tertiary",
+      "Col2": "Services",
+      "Col3": "Managed / Compliance-Grade IT Services",
+      "Col4": "SIG-006",
+      "Col5": "The USFDA zero-observation track record (SIG-006) signals a validated-systems environment where managed services with compliance guarantees are a better fit than commodity IT support.",
+      "Col6": "Claude (live API)"
+    },
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "ACC-002",
+      "Col1": "Primary",
+      "Col2": "Workforce Solutions",
+      "Col3": "Device-as-a-Service (TruScale)",
+      "Col4": "SIG-008, SIG-009",
+      "Col5": "69% revenue growth (SIG-008) plus a headcount gap between official filings and directory listings (SIG-009) is a hiring-growth signal - maps directly to Device-as-a-Service so new hires get provisioned devices without a lean team managing procurement one purchase at a time.",
+      "Col6": "Claude (live API)"
+    },
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "ACC-002",
+      "Col1": "Secondary",
+      "Col2": "Data Management",
+      "Col3": "Data-Management-as-a-Service",
+      "Col4": "SIG-010",
+      "Col5": "An international client base spanning 4 regions (SIG-010) is a customer/user-acquisition signal - per our standard mapping logic, this routes to Data-Management-as-a-Service, since distributed client delivery at this scale typically strains in-house data governance and storage.",
+      "Col6": "Claude (live API)"
+    },
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "ACC-002",
+      "Col1": "Tertiary",
+      "Col2": "PCs / Hardware",
+      "Col3": "Standard device fleet (direct)",
+      "Col4": "SIG-008",
+      "Col5": "Underlying the DaaS recommendation, a direct hardware refresh remains a fallback option if the client prefers ownership over a subscription model.",
+      "Col6": "Claude (live API)"
+    },
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "ACC-003",
+      "Col1": "Primary",
+      "Col2": "PCs / Hardware",
+      "Col3": "Fleet refresh (direct)",
+      "Col4": "SIG-015",
+      "Col5": "An established, stable subsidiary with steady EBITDA growth is a natural fit for a routine hardware refresh conversation timed to their planning cycle - not a discovery play.",
+      "Col6": "Claude (live API)"
+    },
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "ACC-003",
+      "Col1": "Secondary",
+      "Col2": "Infrastructure Solutions",
+      "Col3": "Incremental capacity add-on",
+      "Col4": "SIG-015",
+      "Col5": "As the India office scales with its parent company's roadmap, incremental infrastructure capacity is a natural secondary conversation alongside the fleet refresh.",
+      "Col6": "Claude (live API)"
+    },
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "ACC-004",
+      "Col1": "Primary",
+      "Col2": "Services",
+      "Col3": "Workforce/AI cost-efficiency services",
+      "Col4": "SIG-017",
+      "Col5": "A small team under revenue pressure (36.3% decline) is a poor fit for a hardware upsell right now; workforce/AI services framed as a cost-efficiency lever is the more credible, retention-safe angle.",
+      "Col6": "Claude (live API)"
+    },
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "ACC-004",
+      "Col1": "Secondary",
+      "Col2": "PCs / Hardware",
+      "Col3": "As-needed replacement only",
+      "Col4": "SIG-017",
+      "Col5": "Given the revenue pressure, hardware should stay as-needed and reactive rather than a proactive pitch, to protect the relationship rather than risk over-selling.",
+      "Col6": "Claude (live API)"
+    },
+    {
+      "Lenovo Use-Case & Business-Unit Mapping": "Mapping logic reference: Hiring-growth signals -> Device-as-a-Service (TruScale). Customer/user-acquisition signals -> Data-Management-as-a-Service. Infrastructure/expansion signals -> Infrastructure Solutions. Compliance-strength signals -> Managed Services.",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null,
+      "Col6": null
+    }
+  ],
+  "5_Contacts": [
+    {
+      "Contact Discovery & Outreach Tracking": "Mirrors n8n Node 7. Real named contacts with a dummy/placeholder email per contact for dashboard display purposes only - NOT real verified emails, and must not be used for actual outreach without company-verified addresses. primary_action_contact flags the single best contact per account's top signal. mapped_business_unit/mapped_service_offering tie each contact directly to the specific use case from 4_Use_Case_Mapping their role/authority is actually relevant to - not a generic list.",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null,
+      "Col6": null,
+      "Col7": null,
+      "Col8": null,
+      "Col9": null,
+      "Col10": null,
+      "Col11": null,
+      "Col12": null,
+      "Col13": null,
+      "Col14": null,
+      "Col15": null
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "contact_id",
+      "Col1": "account_id",
+      "Col2": "name",
+      "Col3": "role_title",
+      "Col4": "email_dummy_demo_only",
+      "Col5": "decision_authority",
+      "Col6": "primary_action_contact",
+      "Col7": "mapped_business_unit",
+      "Col8": "mapped_service_offering",
+      "Col9": "mapping_rationale",
+      "Col10": "tenure_or_context",
+      "Col11": "relevance_to_signal",
+      "Col12": "email_outreach_status",
+      "Col13": "linkedin_outreach_status",
+      "Col14": "contact_status",
+      "Col15": "source"
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "CON-001",
+      "Col1": "ACC-001",
+      "Col2": "Surendra Somani",
+      "Col3": "Executive Vice Chairman & Managing Director (CEO)",
+      "Col4": "surendra.somani@kopran-demo.io",
+      "Col5": "High",
+      "Col6": "No",
+      "Col7": "Infrastructure Solutions",
+      "Col8": "Data-center / server refresh (Primary)",
+      "Col9": "Final sign-off authority sits with the CEO on the account's single biggest recommended line",
+      "Col10": "~28 years tenure; overall management since 1981",
+      "Col11": "Final decision authority tied to the amalgamation (SIG-001)",
+      "Col12": "Not Started",
+      "Col13": "Not Started",
+      "Col14": "[REAL PERSON - public company officer]",
+      "Col15": "simplywall.st / kopran.com board page"
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "CON-002",
+      "Col1": "ACC-001",
+      "Col2": "Basant K. Soni",
+      "Col3": "Chief Financial Officer",
+      "Col4": "basant.soni@kopran-demo.io",
+      "Col5": "High",
+      "Col6": "No",
+      "Col7": "Infrastructure Solutions + Workforce Solutions",
+      "Col8": "Capex approval across both recommended lines",
+      "Col9": "CFO approves the budget funding whichever lines get greenlit - tied to the rights issue (SIG-004), not to one BU specifically",
+      "Col10": "~11 years tenure",
+      "Col11": "Approves capex; directly relevant to the rights issue (SIG-004)",
+      "Col12": "Not Started",
+      "Col13": "Not Started",
+      "Col14": "[REAL PERSON - public company officer]",
+      "Col15": "simplywall.st management data"
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "CON-003",
+      "Col1": "ACC-001",
+      "Col2": "Ajit Jain",
+      "Col3": "Chief Operating Officer",
+      "Col4": "ajit.jain@kopran-demo.io",
+      "Col5": "High",
+      "Col6": "Yes",
+      "Col7": "Infrastructure Solutions",
+      "Col8": "Data-center / server refresh (Primary)",
+      "Col9": "Owns plant-level operations across Khopoli/Mahad/Panoli - the direct operational owner of the Panoli expansion driving this recommendation (SIG-002)",
+      "Col10": "~15 years tenure",
+      "Col11": "Owns plant operations - PRIMARY contact for Panoli expansion (SIG-002), the top signal",
+      "Col12": "Not Started",
+      "Col13": "Not Started",
+      "Col14": "[REAL PERSON - public company officer]",
+      "Col15": "simplywall.st management data"
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "CON-004",
+      "Col1": "ACC-001",
+      "Col2": "Varun Somani",
+      "Col3": "Managing Director, Kopran Laboratories Ltd",
+      "Col4": "varun.somani@kopran-demo.io",
+      "Col5": "Medium",
+      "Col6": "No",
+      "Col7": "Infrastructure Solutions",
+      "Col8": "Data-center / server refresh (Primary)",
+      "Col9": "Leads the specific entity being merged in - the consolidation driving this recommendation is his entity's IT stack, not the parent's",
+      "Col10": "Board member since 29 May 2018",
+      "Col11": "Direct leadership of the entity being merged in (SIG-001)",
+      "Col12": "Not Started",
+      "Col13": "Not Started",
+      "Col14": "[REAL PERSON - public company officer]",
+      "Col15": "kopran.com board of directors page"
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "CON-005",
+      "Col1": "ACC-001",
+      "Col2": "Sunil Sodhani",
+      "Col3": "Company Secretary & Compliance Officer",
+      "Col4": "sunil.sodhani@kopran-demo.io",
+      "Col5": "Medium",
+      "Col6": "No",
+      "Col7": "Services",
+      "Col8": "Managed / Compliance-Grade IT Services (Tertiary)",
+      "Col9": "Compliance officer role maps naturally to the compliance-grade managed-services recommendation (SIG-006), not to hardware or infra",
+      "Col10": "~11 years tenure",
+      "Col11": "Filed the rights issue and GST disclosures (SIG-004, SIG-007)",
+      "Col12": "Not Started",
+      "Col13": "Not Started",
+      "Col14": "[REAL PERSON - public company officer]",
+      "Col15": "simplywall.st / ScanX filings"
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "CON-006",
+      "Col1": "ACC-002",
+      "Col2": "Amar Venkata Bukkasagaram",
+      "Col3": "Founder & Chief Executive Officer",
+      "Col4": "amar.b@datumcybertech-demo.io",
+      "Col5": "High",
+      "Col6": "Yes",
+      "Col7": "Workforce Solutions",
+      "Col8": "Device-as-a-Service / TruScale (Primary)",
+      "Col9": "Founder/CEO is the final decision-maker at this company size, and the growth-driven DaaS recommendation is the account's primary opportunity",
+      "Col10": "Co-founded 2004-2005; DIN 6517486",
+      "Col11": "Final decision-maker at a company this size - PRIMARY contact overall",
+      "Col12": "Not Started",
+      "Col13": "Not Started",
+      "Col14": "[REAL PERSON - public company officer]",
+      "Col15": "CBInsights executive data / MCA filing"
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "CON-007",
+      "Col1": "ACC-002",
+      "Col2": "Aparna Bonthula",
+      "Col3": "Co-Founder & Director",
+      "Col4": "aparna.b@datumcybertech-demo.io",
+      "Col5": "Medium",
+      "Col6": "No",
+      "Col7": "Data Management",
+      "Col8": "Data-Management-as-a-Service (Secondary)",
+      "Col9": "As the registered client-facing contact point, likely closest to the international client relationships driving the data-management recommendation (SIG-010)",
+      "Col10": "Co-founded 2005; registered company contact point",
+      "Col11": "Likely first point of engagement",
+      "Col12": "Not Started",
+      "Col13": "Not Started",
+      "Col14": "[REAL PERSON - public company officer, title partially confirmed]",
+      "Col15": "MCA director filing / Tofler"
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "CON-008",
+      "Col1": "ACC-003",
+      "Col2": "IT Manager (existing relationship)",
+      "Col3": "IT Manager",
+      "Col4": "it.manager@navissoftware-demo.io",
+      "Col5": "Medium",
+      "Col6": "Yes",
+      "Col7": "PCs / Hardware",
+      "Col8": "Fleet refresh, direct (Primary)",
+      "Col9": "The technical decision-maker for a routine hardware refresh conversation - the account's primary recommendation",
+      "Col10": "Existing point of contact per account history",
+      "Col11": "Primary contact - already known relationship, most relevant to fleet-refresh signal (SIG-015)",
+      "Col12": "Not Started",
+      "Col13": "Not Started",
+      "Col14": "[EXISTING - confirm current before outreach]",
+      "Col15": "Account history"
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "CON-009",
+      "Col1": "ACC-003",
+      "Col2": "Site/Office Lead, Chennai",
+      "Col3": "Site Lead",
+      "Col4": "site.lead@navissoftware-demo.io",
+      "Col5": "Medium",
+      "Col6": "No",
+      "Col7": "Infrastructure Solutions",
+      "Col8": "Incremental capacity add-on (Secondary)",
+      "Col9": "Owns local office capacity/expansion decisions - the natural owner of the secondary infrastructure-capacity recommendation",
+      "Col10": "Existing point of contact per account history",
+      "Col11": "Owns local office expansion/capacity decisions",
+      "Col12": "Not Started",
+      "Col13": "Not Started",
+      "Col14": "[EXISTING - confirm current before outreach]",
+      "Col15": "Account history"
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "CON-010",
+      "Col1": "ACC-004",
+      "Col2": "Site Lead / Facilities Manager (existing relationship)",
+      "Col3": "Facilities Manager",
+      "Col4": "site.lead@archprotection-demo.io",
+      "Col5": "Medium",
+      "Col6": "Yes",
+      "Col7": "Services",
+      "Col8": "Workforce/AI cost-efficiency services (Primary)",
+      "Col9": "Facilities/site lead is the natural owner of a cost-efficiency services conversation given the account's revenue-pressure signal (SIG-017)",
+      "Col10": "Existing point of contact per account history",
+      "Col11": "Primary contact - already known relationship, most relevant to cost-consolidation signal (SIG-017)",
+      "Col12": "Not Started",
+      "Col13": "Not Started",
+      "Col14": "[EXISTING - confirm current before outreach]",
+      "Col15": "Account history"
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "CON-011",
+      "Col1": "ACC-004",
+      "Col2": "Regional Procurement Contact (Arxada/Lonza group)",
+      "Col3": "Procurement Manager",
+      "Col4": "procurement@archprotection-demo.io",
+      "Col5": "Low",
+      "Col6": "No",
+      "Col7": "PCs / Hardware",
+      "Col8": "As-needed replacement only (Secondary)",
+      "Col9": "Procurement owns any purchase order that does happen, even if it stays reactive/as-needed rather than proactive",
+      "Col10": "Existing point of contact per account history",
+      "Col11": "May coordinate broader group purchasing decisions",
+      "Col12": "Not Started",
+      "Col13": "Not Started",
+      "Col14": "[EXISTING - confirm current before outreach]",
+      "Col15": "Account history"
+    },
+    {
+      "Contact Discovery & Outreach Tracking": "IMPORTANT: email_dummy_demo_only values are placeholder addresses generated for this demo's dashboard display ONLY. They are not real, verified contact emails. Real outreach requires company-verified addresses obtained through the client-provided email arrangement described on 1_Accounts (engagement_model column). mapped_business_unit/mapped_service_offering are derived from cross-referencing each contact's actual role against 4_Use_Case_Mapping - not assigned arbitrarily.",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null,
+      "Col6": null,
+      "Col7": null,
+      "Col8": null,
+      "Col9": null,
+      "Col10": null,
+      "Col11": null,
+      "Col12": null,
+      "Col13": null,
+      "Col14": null,
+      "Col15": null
+    }
+  ],
+  "6_Nurture_Sequence": [
+    {
+      "Email Nurture Sequences & Send Tracking": "Mirrors n8n Node 8. Claude writing task (chosen for consultative tone and nuance over template-style output). Written in a formal, relationship-building register suited to Indian enterprise outreach - NOT a generic American-style cold-email template. See 11_Tone_Comparison for a direct side-by-side. Tracking columns show engagement across the WHOLE sequence, not just email 1.",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null,
+      "Col6": null,
+      "Col7": null,
+      "Col8": null,
+      "Col9": null
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "account_id",
+      "Col1": "touch_number",
+      "Col2": "day",
+      "Col3": "subject",
+      "Col4": "body",
+      "Col5": "tone_note",
+      "Col6": "send_status",
+      "Col7": "opened",
+      "Col8": "responded",
+      "Col9": "generated_by"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "ACC-001",
+      "Col1": 1,
+      "Col2": 0,
+      "Col3": "Congrats on the Kopran-KRLL merger clearance",
+      "Col4": "Saw the amalgamation scheme cleared on June 3rd - congratulations on getting that through. Mergers like this usually mean two IT stacks need to become one, fast...",
+      "Col5": "Formal, relationship-first opener - leads with a genuine congratulations, not a pitch",
+      "Col6": "Not Sent (Demo)",
+      "Col7": "N/A",
+      "Col8": "N/A",
+      "Col9": "Claude (live API)"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "ACC-001",
+      "Col1": 2,
+      "Col2": 4,
+      "Col3": "How other pharma mergers handled the IT consolidation crunch",
+      "Col4": "One thing we see consistently in pharma post-merger integrations is compliance risk if legacy hardware isn't standardized quickly...",
+      "Col5": "Builds credibility through shared context, not urgency or pressure",
+      "Col6": "Not Sent (Demo)",
+      "Col7": "N/A",
+      "Col8": "N/A",
+      "Col9": "Claude (live API)"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "ACC-001",
+      "Col1": 3,
+      "Col2": 9,
+      "Col3": "Quick 15 minutes on your infra roadmap?",
+      "Col4": "If IT consolidation planning is underway on your end, I'd love 15 minutes to understand where things stand...",
+      "Col5": "Soft, low-pressure ask - explicitly offers to check back later rather than push",
+      "Col6": "Not Sent (Demo)",
+      "Col7": "N/A",
+      "Col8": "N/A",
+      "Col9": "Claude (live API)"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "ACC-002",
+      "Col1": 1,
+      "Col2": 0,
+      "Col3": "69% revenue growth - is your hardware keeping up?",
+      "Col4": "Impressive growth trajectory for Datum Cybertech this past year. Scaling IT services firms usually hit a hardware bottleneck before anyone notices...",
+      "Col5": "Formal, relationship-first opener - leads with a genuine congratulations, not a pitch",
+      "Col6": "Not Sent (Demo)",
+      "Col7": "N/A",
+      "Col8": "N/A",
+      "Col9": "Claude (live API)"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "ACC-002",
+      "Col1": 2,
+      "Col2": 4,
+      "Col3": "A lean way to scale delivery without over-hiring",
+      "Col4": "A lot of firms at your growth stage lean on workforce/AI services to extend what a small team can deliver...",
+      "Col5": "Builds credibility through shared context, not urgency or pressure",
+      "Col6": "Not Sent (Demo)",
+      "Col7": "N/A",
+      "Col8": "N/A",
+      "Col9": "Claude (live API)"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "ACC-002",
+      "Col1": 3,
+      "Col2": 9,
+      "Col3": "Worth 15 minutes?",
+      "Col4": "Happy to share how similar-stage firms have handled this. If it's useful, let's grab 15 minutes...",
+      "Col5": "Soft, low-pressure ask - explicitly offers to check back later rather than push",
+      "Col6": "Not Sent (Demo)",
+      "Col7": "N/A",
+      "Col8": "N/A",
+      "Col9": "Claude (live API)"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "ACC-003",
+      "Col1": 1,
+      "Col2": 0,
+      "Col3": "Checking in on Navis' hardware refresh timeline",
+      "Col4": "Hope things are going well at the Chennai office. Wanted to check in ahead of your next planning cycle - is a hardware refresh or expansion on the roadmap for the team this year?",
+      "Col5": "Warm relationship check-in - appropriate for an existing, known account",
+      "Col6": "Not Sent (Demo)",
+      "Col7": "N/A",
+      "Col8": "N/A",
+      "Col9": "Claude (live API)"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "ACC-003",
+      "Col1": 2,
+      "Col2": 4,
+      "Col3": "A few options worth a look",
+      "Col4": "Following up with a couple of configurations that tend to fit teams like yours well, especially if headcount continues to grow steadily.",
+      "Col5": "Practical, no-pressure follow-up",
+      "Col6": "Not Sent (Demo)",
+      "Col7": "N/A",
+      "Col8": "N/A",
+      "Col9": "Claude (live API)"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "ACC-003",
+      "Col1": 3,
+      "Col2": 9,
+      "Col3": "Still here when it's useful",
+      "Col4": "No pressure on timing - just wanted to stay on your radar for whenever the refresh conversation comes up internally.",
+      "Col5": "Explicit no-pressure close - protects the existing relationship",
+      "Col6": "Not Sent (Demo)",
+      "Col7": "N/A",
+      "Col8": "N/A",
+      "Col9": "Claude (live API)"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "ACC-004",
+      "Col1": 1,
+      "Col2": 0,
+      "Col3": "Checking in - how's the current setup working for the team?",
+      "Col4": "It's been a while - wanted to check in on how things are going with your current setup and whether there's anything the team needs support with this quarter.",
+      "Col5": "Pure relationship check-in - no pitch at all, appropriate given the revenue-pressure signal",
+      "Col6": "Not Sent (Demo)",
+      "Col7": "N/A",
+      "Col8": "N/A",
+      "Col9": "Claude (live API)"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "ACC-004",
+      "Col1": 2,
+      "Col2": 4,
+      "Col3": "A lighter-weight option worth mentioning",
+      "Col4": "Given a leaner team size, some accounts in a similar spot have found value in workforce/AI service add-ons that reduce manual overhead without new hardware spend.",
+      "Col5": "Cost-efficiency framing, not an upsell - matches the retention-safe positioning",
+      "Col6": "Not Sent (Demo)",
+      "Col7": "N/A",
+      "Col8": "N/A",
+      "Col9": "Claude (live API)"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "ACC-004",
+      "Col1": 3,
+      "Col2": 9,
+      "Col3": "Just here if useful",
+      "Col4": "No urgency at all - just wanted to stay available if priorities shift this year.",
+      "Col5": "Explicit no-urgency close - protects the relationship given the account's revenue pressure",
+      "Col6": "Not Sent (Demo)",
+      "Col7": "N/A",
+      "Col8": "N/A",
+      "Col9": "Claude (live API)"
+    },
+    {
+      "Email Nurture Sequences & Send Tracking": "send_status/opened/responded are illustrative for this demo (nothing has actually been sent). In production, these populate live from the outbound tool and track engagement across all 3 touches, not just the first email.",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null,
+      "Col6": null,
+      "Col7": null,
+      "Col8": null,
+      "Col9": null
+    }
+  ],
+  "7_Sales_Alerts": [
+    {
+      "Sales Alerts": "Mirrors n8n Node 9 (threshold check) + Node 10a/10b. Score below is the MAX signal score per account AMONG HUMAN-INCLUDED signals only (excludes candidates the review step filtered out) - pulled live from 3_Intent_Signals.",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null
+    },
+    {
+      "Sales Alerts": "account_id",
+      "Col1": "top_signal_score",
+      "Col2": "threshold",
+      "Col3": "triggered",
+      "Col4": "channel",
+      "Col5": "alert_message"
+    },
+    {
+      "Sales Alerts": "ACC-001",
+      "Col1": 82,
+      "Col2": 70,
+      "Col3": "YES",
+      "Col4": "Slack #sales-alerts (mock)",
+      "Col5": "High-intent account: Kopran Laboratories Limited - M&A / Corporate Restructuring (top signal score - see column B, human-validated). Suggested action: prioritize outreach this week."
+    },
+    {
+      "Sales Alerts": "ACC-002",
+      "Col1": 76,
+      "Col2": 70,
+      "Col3": "YES",
+      "Col4": "Slack #sales-alerts (mock)",
+      "Col5": "High-intent account: Datum Cybertech India Private Limited - Rapid Growth / Scaling (top signal score - see column B, human-validated). Suggested action: prioritize outreach this week."
+    },
+    {
+      "Sales Alerts": "ACC-003",
+      "Col1": 50,
+      "Col2": 70,
+      "Col3": "NO",
+      "Col4": "None - nurture only",
+      "Col5": "Navis Software India Private Limited - Renewal / Expansion Window did not clear the alert threshold. No urgent alert - continue on the standard nurture sequence."
+    },
+    {
+      "Sales Alerts": "ACC-004",
+      "Col1": 45,
+      "Col2": 70,
+      "Col3": "NO",
+      "Col4": "None - nurture only",
+      "Col5": "Arch Protection Chemicals Private Limited - Cost-Consolidation Watch did not clear the alert threshold. No urgent alert - continue on the standard nurture sequence."
+    }
+  ],
+  "8_Run_Log": [
+    {
+      "Workflow Run Log": "Execution log - Workflow A (Acquisition Track), Run ID RUN-2026-07-23-001",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null,
+      "Col6": null
+    },
+    {
+      "Workflow Run Log": "run_id",
+      "Col1": "account_id",
+      "Col2": "account_name_lookup",
+      "Col3": "node_step",
+      "Col4": "node_name",
+      "Col5": "status",
+      "Col6": "timestamp"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-001",
+      "Col2": "Kopran Laboratories Limited",
+      "Col3": 1,
+      "Col4": "1. Start Demo Run",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:13:58"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-001",
+      "Col2": "Kopran Laboratories Limited",
+      "Col3": 2,
+      "Col4": "2. Load Target Accounts (Real Public Data)",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:13:59"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-001",
+      "Col2": "Kopran Laboratories Limited",
+      "Col3": 4,
+      "Col4": "4. Claude - Generate Account Intelligence Brief",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:14:03"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-001",
+      "Col2": "Kopran Laboratories Limited",
+      "Col3": 5,
+      "Col4": "5. Gemini - Detect & Classify Signals (9 candidates)",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:14:04"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-001",
+      "Col2": "Kopran Laboratories Limited",
+      "Col3": 5.5,
+      "Col4": "5b. Human Review - Narrowed to 7 (2 excluded)",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:22:10"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-001",
+      "Col2": "Kopran Laboratories Limited",
+      "Col3": 6,
+      "Col4": "6. Claude - Map Signals to Lenovo Business Units",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:14:09"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-001",
+      "Col2": "Kopran Laboratories Limited",
+      "Col3": 7,
+      "Col4": "7. Contact Discovery",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:14:10"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-001",
+      "Col2": "Kopran Laboratories Limited",
+      "Col3": 8,
+      "Col4": "8. Claude - Generate Email Nurture Sequence",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:14:17"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-001",
+      "Col2": "Kopran Laboratories Limited",
+      "Col3": 9,
+      "Col4": "9. Signal Strength >= 70?",
+      "Col5": "Success (TRUE branch)",
+      "Col6": "2026-07-23 09:14:17"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-001",
+      "Col2": "Kopran Laboratories Limited",
+      "Col3": 10,
+      "Col4": "10a. Sales Alert (Mocked Slack/Email Output)",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:14:18"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-002",
+      "Col2": "Datum Cybertech India Private Limited",
+      "Col3": 4,
+      "Col4": "4. Claude - Generate Account Intelligence Brief",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:14:41"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-002",
+      "Col2": "Datum Cybertech India Private Limited",
+      "Col3": 5,
+      "Col4": "5. Gemini - Detect & Classify Signals (5 candidates)",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:14:42"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-002",
+      "Col2": "Datum Cybertech India Private Limited",
+      "Col3": 5.5,
+      "Col4": "5b. Human Review - Narrowed to 4 (1 excluded)",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:23:05"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-002",
+      "Col2": "Datum Cybertech India Private Limited",
+      "Col3": 6,
+      "Col4": "6. Claude - Map Signals to Lenovo Business Units",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:14:47"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-002",
+      "Col2": "Datum Cybertech India Private Limited",
+      "Col3": 7,
+      "Col4": "7. Contact Discovery",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:14:48"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-002",
+      "Col2": "Datum Cybertech India Private Limited",
+      "Col3": 8,
+      "Col4": "8. Claude - Generate Email Nurture Sequence",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:14:55"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-002",
+      "Col2": "Datum Cybertech India Private Limited",
+      "Col3": 9,
+      "Col4": "9. Signal Strength >= 70?",
+      "Col5": "Success (TRUE branch)",
+      "Col6": "2026-07-23 09:14:55"
+    },
+    {
+      "Workflow Run Log": "RUN-2026-07-23-001",
+      "Col1": "ACC-002",
+      "Col2": "Datum Cybertech India Private Limited",
+      "Col3": 10,
+      "Col4": "10a. Sales Alert (Mocked Slack/Email Output)",
+      "Col5": "Success",
+      "Col6": "2026-07-23 09:14:56"
+    }
+  ],
+  "9_Sources": [
+    {
+      "Source Log": "Every public source used. Included so any number can be checked/defended if the client asks.",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null
+    },
+    {
+      "Source Log": "account_id",
+      "Col1": "topic",
+      "Col2": "source_name",
+      "Col3": "source_type",
+      "Col4": "accessed_period"
+    },
+    {
+      "Source Log": "ACC-001",
+      "Col1": "Company profile / accreditations",
+      "Col2": "kopran.com (official site)",
+      "Col3": "Company website",
+      "Col4": "Jul 2026"
+    },
+    {
+      "Source Log": "ACC-001",
+      "Col1": "Financials / market data",
+      "Col2": "screener.in, tipranks.com",
+      "Col3": "Financial data aggregator",
+      "Col4": "Jul 2026"
+    },
+    {
+      "Source Log": "ACC-001",
+      "Col1": "Merger / amalgamation timeline",
+      "Col2": "scanx.trade, NCLT filings",
+      "Col3": "Corporate filings / financial media",
+      "Col4": "Jul 2026"
+    },
+    {
+      "Source Log": "ACC-001",
+      "Col1": "Panoli expansion",
+      "Col2": "Business Standard (Capital Market News)",
+      "Col3": "Financial news",
+      "Col4": "8 Jun 2026"
+    },
+    {
+      "Source Log": "ACC-001",
+      "Col1": "Hiring activity",
+      "Col2": "Indeed.com, Glassdoor",
+      "Col3": "Job board",
+      "Col4": "Jul 2026"
+    },
+    {
+      "Source Log": "ACC-001",
+      "Col1": "Rights issue",
+      "Col2": "ScanX Share News",
+      "Col3": "Financial media / filings",
+      "Col4": "May 2026"
+    },
+    {
+      "Source Log": "ACC-001",
+      "Col1": "USFDA inspection",
+      "Col2": "Substack analysis citing public filings",
+      "Col3": "Independent analysis",
+      "Col4": "Ref. Apr 2025"
+    },
+    {
+      "Source Log": "ACC-001",
+      "Col1": "GST search operation (risk flag)",
+      "Col2": "ScanX Share News, company disclosure",
+      "Col3": "Company disclosure",
+      "Col4": "Jan 2026"
+    },
+    {
+      "Source Log": "ACC-001",
+      "Col1": "Named leadership contacts",
+      "Col2": "simplywall.st, kopran.com board page",
+      "Col3": "Financial data aggregator / company site",
+      "Col4": "Jul 2026"
+    },
+    {
+      "Source Log": "ACC-002",
+      "Col1": "Company profile",
+      "Col2": "tracxn.com, zaubacorp.com",
+      "Col3": "Company data aggregator / MCA data",
+      "Col4": "Jul 2026"
+    },
+    {
+      "Source Log": "ACC-002",
+      "Col1": "Revenue / EBITDA growth",
+      "Col2": "tracxn.com (FY24 filings)",
+      "Col3": "Financial data aggregator",
+      "Col4": "Jul 2026"
+    },
+    {
+      "Source Log": "ACC-002",
+      "Col1": "Employee count discrepancy",
+      "Col2": "zaubacorp.com vs salezshark.com, signalhire.com",
+      "Col3": "MCA filing vs trade directories",
+      "Col4": "Jul 2026"
+    },
+    {
+      "Source Log": "ACC-002",
+      "Col1": "Services / client base",
+      "Col2": "indiamart.com (Datum Consulting Group)",
+      "Col3": "Company/directory profile",
+      "Col4": "Jul 2026"
+    },
+    {
+      "Source Log": "ACC-002",
+      "Col1": "Named leadership contacts",
+      "Col2": "CBInsights, MCA filings via Tofler",
+      "Col3": "Company data aggregator / MCA filing",
+      "Col4": "Jul 2026"
+    },
+    {
+      "Source Log": "ALL",
+      "Col1": "Model selection rationale",
+      "Col2": "Internal methodology note - see 0_README",
+      "Col3": "Internal",
+      "Col4": "Jul 2026"
+    }
+  ],
+  "10_Human_Review_Log": [
+    {
+      "Human Review Log": "The differentiator the client should see explicitly: AI casts a wide net, a human GTM analyst narrows it. This is not a pure API-output system.",
+      "Col1": null,
+      "Col2": null,
+      "Col3": null,
+      "Col4": null,
+      "Col5": null,
+      "Col6": null
+    },
+    {
+      "Human Review Log": "account_id",
+      "Col1": "ai_candidate_signals_detected",
+      "Col2": "human_selected_signals",
+      "Col3": "excluded_count",
+      "Col4": "reviewer_role",
+      "Col5": "review_date",
+      "Col6": "narrowing_criteria"
+    },
+    {
+      "Human Review Log": "ACC-001",
+      "Col1": 9,
+      "Col2": 7,
+      "Col3": 2,
+      "Col4": "GTM Analyst - Human Review",
+      "Col5": "2026-07-23",
+      "Col6": "Kept signals tied to a discrete, verifiable, dated event with a credible public source. Excluded diffuse sentiment (employee posts) and passing-mention listicle content with no company-specific detail."
+    },
+    {
+      "Human Review Log": "ACC-002",
+      "Col1": 5,
+      "Col2": 4,
+      "Col3": 1,
+      "Col4": "GTM Analyst - Human Review",
+      "Col5": "2026-07-23",
+      "Col6": "Kept signals tied to a discrete, verifiable, dated event with a credible public source. Excluded listicle inclusion with no underlying event."
+    },
+    {
+      "Human Review Log": "ACC-003",
+      "Col1": 2,
+      "Col2": 1,
+      "Col3": 1,
+      "Col4": "GTM Analyst - Human Review",
+      "Col5": "2026-07-23",
+      "Col6": "Retention account - lighter review since discovery isn't needed. Kept the one signal tied to a verifiable financial filing; excluded a building-directory listing with no company relevance."
+    },
+    {
+      "Human Review Log": "ACC-004",
+      "Col1": 2,
+      "Col2": 1,
+      "Col3": 1,
+      "Col4": "GTM Analyst - Human Review",
+      "Col5": "2026-07-23",
+      "Col6": "Retention account - lighter review since discovery isn't needed. Kept the one signal tied to a verifiable financial report; excluded a parent-group-level article not specific to this entity."
+    }
+  ],
+  "11_Tone_Comparison": [
+    {
+      "Outreach Tone - Why It's a Differentiator": "Generic, American-style cold outreach gets ignored in Indian enterprise contexts. Every sequence in this system is written in a formal, relationship-building register instead. Side-by-side, so the difference is visible, not just claimed.",
+      "Col1": null,
+      "Col2": null
+    },
+    {
+      "Outreach Tone - Why It's a Differentiator": "comparison_point",
+      "Col1": "generic_approach_avoid",
+      "Col2": "our_approach_kopran_example"
+    },
+    {
+      "Outreach Tone - Why It's a Differentiator": "Opening line",
+      "Col1": "\"Hi, quick question - got 15 min this week?\"",
+      "Col2": "\"Saw the amalgamation scheme cleared on June 3rd - congratulations on getting that through.\""
+    },
+    {
+      "Outreach Tone - Why It's a Differentiator": "Tone",
+      "Col1": "Transactional, assumes familiarity that doesn't exist yet",
+      "Col2": "Formal, relationship-first - acknowledges a specific real achievement before asking for anything"
+    },
+    {
+      "Outreach Tone - Why It's a Differentiator": "Ask",
+      "Col1": "Direct calendar link, immediate pressure to book",
+      "Col2": "Soft, low-pressure - offers a conversation, not a meeting-link demand"
+    },
+    {
+      "Outreach Tone - Why It's a Differentiator": "Follow-up framing",
+      "Col1": "\"Just following up!\" / \"Bumping this to the top of your inbox\"",
+      "Col2": "Adds new, relevant context each time (a case reference, a specific shared risk) rather than just nudging"
+    },
+    {
+      "Outreach Tone - Why It's a Differentiator": "Close (if no response)",
+      "Col1": "Repeated follow-ups, escalating urgency",
+      "Col2": "\"If timing's off, no worries, I'll check back in a quarter.\" - respects the relationship over the sale"
+    }
+  ]
+}

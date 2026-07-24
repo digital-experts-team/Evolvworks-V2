@@ -1,0 +1,294 @@
+/* ── Font Imports ─────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;1,14..32,400;1,14..32,500&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/* ── Design Tokens ────────────────────────────────────────────────────────── */
+@theme {
+  /* Core palette */
+  --color-navy:            #1a2259;
+  --color-navy-light:      #232d6e;
+  --color-ice-blue:        #c5d9ff;
+  --color-acq-blue:        #2d4db5;
+  --color-acq-blue-light:  #4566d4;
+  --color-ret-teal:        #0a7271;
+  --color-success-mint:    #00c49a;
+  --color-warning-grey:    #94a3b8;
+  --color-warning-grey-bg: #f1f5f9;
+  --color-danger-red:      #dc2626;
+  --color-danger-red-bg:   #fef2f2;
+
+  /* Surface / layout */
+  --color-page-bg:         #f4f6fb;
+  --color-card-border:     #dde4f4;
+  --color-sidebar-bg:      #131b4d;
+  --color-sidebar-border:  #1e2a5e;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+
+  /* Radius */
+  --radius-card:  12px;
+  --radius-chip:  6px;
+  --radius-input: 8px;
+}
+
+/* ── Base Resets ──────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: #f4f6fb;
+  color: #1e2d47;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-feature-settings: 'cv11', 'cv04', 'ss01';
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Typography Scale ─────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.label-caps {
+  font-size: 0.6875rem;   /* 11px */
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0;
+}
+
+/* ── Scrollbars ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar            { width: 5px; height: 5px; }
+::-webkit-scrollbar-track      { background: transparent; }
+::-webkit-scrollbar-thumb      { background: #c7d3eb; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover{ background: #9aaad0; }
+
+/* ── Card / Surface System ────────────────────────────────────────────────── */
+.card {
+  background: #ffffff;
+  border: 1px solid #dde4f4;
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 3px rgba(30,34,97,0.06), 0 1px 2px rgba(30,34,97,0.04);
+}
+
+.card-hover {
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.card-hover:hover {
+  border-color: #b2c4f0;
+  box-shadow: 0 4px 16px rgba(30,34,97,0.10), 0 1px 4px rgba(30,34,97,0.06);
+  transform: translateY(-1px);
+}
+
+/* ── Glass morphism surface ───────────────────────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border: 1px solid rgba(255,255,255,0.5);
+}
+
+/* ── Sidebar ──────────────────────────────────────────────────────────────── */
+.sidebar-surface {
+  background: linear-gradient(170deg, #141c50 0%, #0f1539 55%, #0d1232 100%);
+}
+
+.sidebar-nav-active {
+  background: rgba(255,255,255,0.09);
+  border-left: 3px solid #38e8ff;
+  color: #ffffff;
+}
+
+.sidebar-nav-idle {
+  border-left: 3px solid transparent;
+  color: rgba(255,255,255,0.62);
+  transition: background 150ms ease, color 150ms ease;
+}
+.sidebar-nav-idle:hover {
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.90);
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+.btn-primary {
+  background: #2d4db5;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-chip);
+  transition: background 150ms ease, box-shadow 150ms ease, transform 120ms ease;
+  box-shadow: 0 1px 3px rgba(45,77,181,0.30);
+}
+.btn-primary:hover {
+  background: #2442a3;
+  box-shadow: 0 3px 10px rgba(45,77,181,0.35);
+}
+.btn-primary:active { transform: scale(0.98); }
+
+.btn-ghost {
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-chip);
+  transition: background 150ms ease, color 150ms ease;
+}
+.btn-ghost:hover { background: #f1f5f9; color: #131b4d; }
+
+/* ── Status Badges ────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 99px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.badge-green  { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+.badge-blue   { background: #eff6ff; color: #1e40af; border-color: #bfdbfe; }
+.badge-amber  { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+.badge-red    { background: #fef2f2; color: #b91c1c; border-color: #fca5a5; }
+.badge-slate  { background: #f8fafc; color: #475569; border-color: #cbd5e1; }
+
+/* ── Input fields ─────────────────────────────────────────────────────────── */
+.input-field {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #1a2259;
+  background: #fafbff;
+  border: 1px solid #dde4f4;
+  border-radius: var(--radius-input);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+.input-field:focus {
+  border-color: #2d4db5;
+  box-shadow: 0 0 0 3px rgba(45,77,181,0.12);
+  background: #ffffff;
+}
+.input-field::placeholder { color: #94a3b8; font-weight: 400; }
+
+textarea.input-field { resize: vertical; }
+
+/* ── Chip / Tag ───────────────────────────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.5625rem;   /* 9px */
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.175rem 0.5rem;
+  border-radius: var(--radius-chip);
+  border: 1px solid transparent;
+  line-height: 1;
+}
+
+/* ── Animations ───────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(56,232,255,0.4); }
+  50%       { box-shadow: 0 0 0 5px rgba(56,232,255,0); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+.animate-fadeIn     { animation: fadeIn 240ms ease both; }
+.animate-slideRight { animation: slideInRight 240ms ease both; }
+.animate-pulseGlow  { animation: pulseGlow 2s ease-in-out infinite; }
+
+/* Skeleton shimmer */
+.skeleton {
+  background: linear-gradient(90deg, #edf0f7 25%, #e2e6f0 50%, #edf0f7 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite;
+  border-radius: 6px;
+}
+
+/* ── Dividers ─────────────────────────────────────────────────────────────── */
+.divider {
+  border: none;
+  border-top: 1px solid #e8edf7;
+  margin: 1rem 0;
+}
+
+/* ── Table ────────────────────────────────────────────────────────────────── */
+.data-table th {
+  background: #f8faff;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #64748b;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+.data-table td {
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #1e2d47;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+}
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:hover td      { background: #f8faff; }
+
+/* ── Focus visible ────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid rgba(45,77,181,0.55);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Selection ────────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(45,77,181,0.18);
+  color: #131b4d;
+}
