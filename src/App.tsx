@@ -4,6 +4,7 @@ import { Sidebar } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
 import { LandingPage } from './pages/LandingPage';
 import { SignalsPage } from './pages/SignalsPage';
+import { BUAlignmentPage } from './pages/BUAlignmentPage';
 import { PipelinePage } from './pages/PipelinePage';
 import { SequencesPage } from './pages/SequencesPage';
 import { ContactsPage } from './pages/ContactsPage';
@@ -84,11 +85,16 @@ function App() {
               {/* Signals Activity Feed */}
               <Route path="/signals" element={<SignalsPage />} />
               
-              {/* Kanban Pipeline Board */}
-              <Route path="/pipeline" element={<PipelinePage />} />
+              {/* Dedicated BU Alignment Matrix */}
+              <Route path="/pipeline" element={<BUAlignmentPage />} />
+              <Route path="/bu-alignment" element={<BUAlignmentPage />} />
               
-              {/* Sequences List */}
+              {/* Contact Kanban Pipeline Board */}
+              <Route path="/kanban" element={<PipelinePage />} />
+              
+              {/* Human Review Safety Gate Inbox */}
               <Route path="/sequences" element={<SequencesPage />} />
+              <Route path="/review" element={<SequencesPage />} />
               
               {/* Contacts List */}
               <Route path="/contacts" element={<ContactsPage />} />

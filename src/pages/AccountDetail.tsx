@@ -8,6 +8,7 @@ import { getAcquisitionAccounts } from '../utils/dataHelper';
 import { showToast } from '../utils/toast';
 import dashboardData from '../evolvwork_dashboard_data.json';
 
+
 export const AccountDetail = () => {
   const { accountId } = useParams<{ accountId: string }>();
   const navigate = useNavigate();
@@ -18,7 +19,7 @@ export const AccountDetail = () => {
   const account = allAccounts.find(a => a.id === accountId);
 
   // States
-  const [activeTab, setActiveTab] = useState<'overview' | 'signals' | 'contacts' | 'sequence' | 'alert'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'signals' | 'bu-alignment' | 'contacts' | 'sequence' | 'alert'>('overview');
   const [showExcluded, setShowExcluded] = useState(false);
   const [briefExpanded, setBriefExpanded] = useState(false);
   const [showToneMatrix, setShowToneMatrix] = useState(false);
@@ -26,6 +27,7 @@ export const AccountDetail = () => {
 
   // Local state for sequence touch overrides (e.g. simulation of sending the draft)
   const [sentOverride, setSentOverride] = useState<Record<number, boolean>>({});
+  const [approvedOverride, setApprovedOverride] = useState<Record<number, boolean>>({});
 
   // Sequence composer state
   const [selectedTouch, setSelectedTouch] = useState<number>(1);
@@ -53,10 +55,11 @@ export const AccountDetail = () => {
   const isAcq = account.track === 'Acquisition';
   const pipelineStage = account.pipelineStage || (isAcq ? 'Signal Detected' : 'Nurture Active');
 
-  // Trigger outbound draft simulation
-  const handleSendDraft = (touchNumber: number, recipientName: string) => {
+  // Trigger outbound draft approval & simulation
+  const handleApproveDraft = (touchNumber: number, recipientName: string) => {
+    setApprovedOverride(prev => ({ ...prev, [touchNumber]: true }));
     setSentOverride(prev => ({ ...prev, [touchNumber]: true }));
-    showToast(`EMAIL SENT TO ${recipientName.toUpperCase()}`);
+    showToast(`DRAFT APPROVED & DISPATCHED TO ${recipientName.toUpperCase()}`);
   };
 
   // Draft content state — initialized lazily after account is confirmed
@@ -169,65 +172,63 @@ export const AccountDetail = () => {
     <main className="flex-1 max-w-5xl w-full mx-auto px-6 py-8 flex flex-col" id="account-crm-container">
       
       {/* HEADER SECTION */}
-      <div className="bg-white rounded-lg border border-card-border p-6 shadow-2xs mb-6" id="account-header">
-        <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-          {/* Company Details */}
-          <div>
-            <div className="flex items-center space-x-2.5 mb-2">
-              <span className="text-[10px] font-bold text-gray-400 bg-gray-100 px-2 py-0.5 rounded">
-                {account.id}
-              </span>
-              <span className="text-[10px] font-bold text-acq-blue bg-blue-50/50 px-2 py-0.5 rounded border border-blue-100/50">
-                {account.track}
-              </span>
-              <span className="bg-emerald-50 text-emerald-700 border border-emerald-100 text-[10px] font-bold px-2 py-0.5 rounded-full">
-                {pipelineStage}
-              </span>
-            </div>
-            
-            <h1 className="text-xl md:text-2xl font-extrabold text-navy tracking-tight">
-              {account.name}
-            </h1>
-            
-            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1.5 text-xs text-gray-500">
-              <span className="flex items-center">
-                <Building2 className="h-3.5 w-3.5 mr-1 text-gray-400 shrink-0" />
-                {account.profile.industry}
-              </span>
-              <span className="flex items-center">
-                <MapPin className="h-3.5 w-3.5 mr-1 text-gray-400 shrink-0" />
-                {account.profile.hq}
-              </span>
-            </div>
+      <div className="mb-6 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4" id="account-header">
+        {/* Company Details */}
+        <div>
+          <div className="flex flex-wrap items-center gap-2 mb-1.5">
+            <span className="text-[10px] font-mono font-bold text-gray-500 bg-gray-100 px-2 py-0.5 rounded border border-gray-200">
+              {account.id}
+            </span>
+            <span className="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-100 font-mono">
+              {account.track}
+            </span>
+            <span className="bg-emerald-50 text-emerald-700 border border-emerald-100 text-[10px] font-bold px-2 py-0.5 rounded-full font-mono">
+              {pipelineStage}
+            </span>
           </div>
+          
+          <h1 className="text-xl md:text-2xl font-bold tracking-tight text-navy font-header">
+            {account.name}
+          </h1>
+          
+          <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1.5 text-xs text-gray-500 font-medium">
+            <span className="flex items-center">
+              <Building2 className="h-3.5 w-3.5 mr-1 text-gray-400 shrink-0" />
+              {account.profile.industry}
+            </span>
+            <span className="flex items-center">
+              <MapPin className="h-3.5 w-3.5 mr-1 text-gray-400 shrink-0" />
+              {account.profile.hq}
+            </span>
+          </div>
+        </div>
 
-          {/* Quick Action buttons */}
-          <div className="flex flex-wrap items-center gap-2 lg:self-end">
-            <button 
-              onClick={() => setActiveTab('sequence')}
-              className="bg-gray-100 hover:bg-gray-200 text-navy font-bold text-[11px] uppercase tracking-wider px-3.5 py-2.5 rounded transition-all"
-            >
-              Draft Outreach
-            </button>
-            <button 
-              onClick={() => setActiveTab('signals')}
-              className="bg-gray-100 hover:bg-gray-200 text-navy font-bold text-[11px] uppercase tracking-wider px-3.5 py-2.5 rounded transition-all"
-            >
-              View All Signals
-            </button>
-            <button 
-              onClick={() => showToast("Outreach sequence successfully initialized for this account.")}
-              className="bg-acq-blue hover:bg-blue-600 text-white font-bold text-[11px] uppercase tracking-wider px-3.5 py-2.5 rounded transition-all shadow-sm"
-            >
-              Add to Sequence
-            </button>
-          </div>
+        {/* Quick Action buttons */}
+        <div className="flex flex-wrap items-center gap-2 lg:self-end">
+          <button 
+            onClick={() => setActiveTab('sequence')}
+            className="bg-white hover:bg-slate-50 text-navy font-bold text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-lg border border-card-border shadow-3xs transition-all font-header"
+          >
+            Draft Outreach
+          </button>
+          <button 
+            onClick={() => setActiveTab('signals')}
+            className="bg-white hover:bg-slate-50 text-navy font-bold text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-lg border border-card-border shadow-3xs transition-all font-header"
+          >
+            View All Signals
+          </button>
+          <button 
+            onClick={() => showToast("Outreach sequence successfully initialized for this account.")}
+            className="bg-sky-500 hover:bg-sky-600 text-white font-bold text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-lg transition-all shadow-md font-header"
+          >
+            Add to Sequence
+          </button>
         </div>
       </div>
 
       {/* CRM TABS ROW */}
       <div className="flex border-b border-gray-200 mb-6 bg-white rounded-t-lg p-1.5 border border-card-border overflow-x-auto">
-        {(['overview', 'signals', 'contacts', 'sequence', 'alert'] as const).map((tab) => (
+        {(['overview', 'signals', 'bu-alignment', 'contacts', 'sequence', 'alert'] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
@@ -238,7 +239,7 @@ export const AccountDetail = () => {
             }`}
             id={`tab-btn-${tab}`}
           >
-            {tab === 'sequence' ? 'Outbound Campaign' : tab === 'signals' ? 'Signal Activity' : tab}
+            {tab === 'sequence' ? 'Outbound Campaign' : tab === 'signals' ? 'Signal Activity' : tab === 'bu-alignment' ? 'Business Unit Alignment' : tab}
           </button>
         ))}
       </div>
@@ -276,6 +277,59 @@ export const AccountDetail = () => {
                 </p>
               </div>
 
+            </div>
+
+            {/* Architecture Pipeline Bridge */}
+            <div className="border-t border-gray-100 pt-6">
+              <h3 className="text-xs font-bold uppercase text-navy tracking-wider mb-3">Signal-to-Outreach Alignment Architecture</h3>
+              <div className="bg-slate-50 border border-card-border p-4 rounded-xl space-y-3 text-xs">
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-[11px]">
+                  <div className="bg-white p-3 rounded-lg border border-card-border space-y-1">
+                    <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider block">1. Trigger Signal</span>
+                    <span className="font-extrabold text-navy block truncate" title={account.signals?.included[0]?.signal_detail || 'Signal Detected'}>
+                      {account.signals?.included[0]?.signal_type || 'Market Signal'}
+                    </span>
+                    <span className="text-[10px] text-gray-500 font-medium block truncate">
+                      {account.signals?.included[0]?.signal_detail || 'Expansion / Merger Event'}
+                    </span>
+                  </div>
+
+                  <div className="bg-blue-50/50 p-3 rounded-lg border border-blue-100/60 space-y-1">
+                    <span className="text-[9px] font-bold text-acq-blue uppercase tracking-wider block">2. Mapped Business Unit</span>
+                    <span className="font-extrabold text-navy block truncate">
+                      {account.useCaseMapping[0]?.lenovo_business_unit || 'Infrastructure Solutions'}
+                    </span>
+                    <span className="text-[10px] text-gray-600 font-semibold block truncate">
+                      {account.useCaseMapping[0]?.service_offering || 'Server & IT Refresh'}
+                    </span>
+                  </div>
+
+                  <div className="bg-purple-50/50 p-3 rounded-lg border border-purple-100/60 space-y-1">
+                    <span className="text-[9px] font-bold text-purple-700 uppercase tracking-wider block">3. Stakeholder Persona</span>
+                    <span className="font-extrabold text-navy block truncate">
+                      {account.contacts[0]?.name || 'Primary Contact'}
+                    </span>
+                    <span className="text-[10px] text-purple-900 font-semibold block truncate">
+                      {account.contacts[0]?.role_title || 'Decision Maker'}
+                    </span>
+                  </div>
+
+                  <div className="bg-amber-50/50 p-3 rounded-lg border border-amber-100/60 space-y-1">
+                    <span className="text-[9px] font-bold text-amber-700 uppercase tracking-wider block">4. Outbound Draft State</span>
+                    <span className="font-extrabold text-amber-900 block">
+                      DRAFT PENDING REVIEW
+                    </span>
+                    <span className="text-[10px] text-amber-800 font-semibold block">
+                      Human Operator Approval Required
+                    </span>
+                  </div>
+                </div>
+                {account.useCaseMapping[0]?.rationale && (
+                  <div className="pt-2 border-t border-gray-200/60 text-[11px] text-gray-650 font-semibold leading-relaxed">
+                    <strong className="text-navy">System Flag Alignment Rationale:</strong> {account.useCaseMapping[0].rationale}
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Mapped Lenovo Use Cases */}
@@ -426,6 +480,130 @@ export const AccountDetail = () => {
 
             </div>
 
+          </div>
+        )}
+
+        {/* BU ALIGNMENT TAB */}
+        {activeTab === 'bu-alignment' && (
+          <div className="bg-white rounded-lg border border-card-border p-6 shadow-2xs space-y-6" id="crm-tab-bu-alignment">
+            <div className="flex justify-between items-center mb-2">
+              <div>
+                <h3 className="text-xs font-bold uppercase text-navy tracking-wider">Business Unit offering Alignment</h3>
+                <p className="text-[10px] text-gray-400 mt-0.5">Automated signal correlation to Lenovo’s core business segments.</p>
+              </div>
+            </div>
+
+            <div className="space-y-4">
+              {account.useCaseMapping && account.useCaseMapping.length > 0 ? (
+                account.useCaseMapping.map((mapping: any, idx: number) => {
+                  const buNameRaw = mapping.lenovo_business_unit || '';
+                  let targetBU: 'ISG' | 'IDG' | 'SSG' = 'ISG';
+                  if (buNameRaw.includes('Infrastructure') || buNameRaw.includes('Data Management')) {
+                    targetBU = 'ISG';
+                  } else if (buNameRaw.includes('Workforce') || buNameRaw.includes('PCs') || buNameRaw.includes('Hardware') || buNameRaw.includes('Device')) {
+                    targetBU = 'IDG';
+                  } else if (buNameRaw.includes('Services') || buNameRaw.includes('Solutions')) {
+                    targetBU = 'SSG';
+                  }
+
+                  const refIds = (mapping.signal_ids_referenced || '')
+                    .split(',')
+                    .map((id: string) => id.trim())
+                    .filter(Boolean);
+
+                  const allSignals = [
+                    ...(account.signals?.included || []),
+                    ...(account.signals?.contextOnly || []),
+                    ...(account.signals?.excluded || [])
+                  ];
+
+                  const matchingSignals = allSignals.filter((s: any) => refIds.includes(s.signal_id));
+
+                  const matchingContact = account.contacts?.find((c: any) => {
+                    const contactBU = c.mapped_business_unit || '';
+                    return contactBU.toLowerCase().includes(buNameRaw.toLowerCase()) || 
+                           (targetBU === 'ISG' && contactBU.includes('Infrastructure')) ||
+                           (targetBU === 'IDG' && (contactBU.includes('Device') || contactBU.includes('Workforce') || contactBU.includes('Hardware'))) ||
+                           (targetBU === 'SSG' && contactBU.includes('Services'));
+                  }) || account.contacts?.[0];
+
+                  return (
+                    <div key={idx} className="bg-slate-50 border border-card-border rounded-xl p-5 space-y-4">
+                      {/* BU Header */}
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-200/60 font-sans">
+                        <div className="flex items-center space-x-2.5">
+                          <span className={`px-2 py-0.5 text-[10px] font-bold rounded-md font-mono ${
+                            targetBU === 'ISG' ? 'bg-blue-500/10 text-blue-600 border border-blue-500/20' :
+                            targetBU === 'IDG' ? 'bg-purple-500/10 text-purple-600 border border-purple-500/20' :
+                            'bg-teal-500/10 text-teal-600 border border-teal-500/20'
+                          }`}>
+                            {targetBU === 'ISG' ? 'Infrastructure Solutions' : targetBU === 'IDG' ? 'Intelligent Devices' : 'Solutions & Services'} Division
+                          </span>
+                          <h4 className="text-sm font-extrabold text-navy font-header">{mapping.lenovo_business_unit}</h4>
+                        </div>
+                        <span className={`text-[9px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
+                          mapping.priority === 'Primary' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                          mapping.priority === 'Secondary' ? 'bg-blue-50 text-blue-700 border-blue-200' :
+                          'bg-gray-150 text-gray-500 border-gray-200'
+                        }`}>
+                          {mapping.priority} Focus
+                        </span>
+                      </div>
+
+                      {/* Details Grid */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-semibold">
+                        <div className="space-y-1">
+                          <span className="block text-[9px] uppercase font-bold text-gray-400 tracking-wider">Service Offering Focus</span>
+                          <span className="text-navy">{mapping.service_offering}</span>
+                        </div>
+                        <div className="space-y-1">
+                          <span className="block text-[9px] uppercase font-bold text-gray-400 tracking-wider">Target Buyer Persona</span>
+                          <span className="text-gray-700">
+                            {matchingContact ? `${matchingContact.name} (${matchingContact.role_title})` : 'VP of IT / Operations'}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Alignment Rationale */}
+                      <div className="bg-white p-3.5 rounded-lg border border-card-border space-y-1.5">
+                        <span className="block text-[9px] uppercase font-bold text-acq-blue tracking-wider">System Mapping Rationale</span>
+                        <p className="text-[11px] text-gray-650 font-medium leading-relaxed">
+                          {mapping.rationale}
+                        </p>
+                      </div>
+
+                      {/* Referenced Signals */}
+                      {matchingSignals.length > 0 && (
+                        <div className="space-y-2">
+                          <span className="block text-[9px] uppercase font-bold text-gray-400 tracking-wider">Supporting Trigger Signals</span>
+                          <div className="space-y-2">
+                            {matchingSignals.map((sig: any) => (
+                              <div key={sig.signal_id} className="bg-white/80 p-3 rounded-lg border border-dashed border-gray-200 text-xs flex justify-between gap-4">
+                                <div className="space-y-0.5">
+                                  <div className="flex items-center space-x-1.5">
+                                    <span className="text-[9px] font-bold text-gray-400 bg-gray-100 px-1 py-0.25 rounded font-mono">{sig.signal_id}</span>
+                                    <span className="font-bold text-navy">{sig.signal_type}</span>
+                                  </div>
+                                  <p className="text-[10.5px] text-gray-500 font-semibold leading-relaxed">{sig.signal_detail}</p>
+                                </div>
+                                <div className="text-right shrink-0">
+                                  <span className="block text-navy font-bold">{sig.signal_strength_score || 'N/A'}</span>
+                                  <span className="text-[8px] font-bold text-gray-400 uppercase">Score</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
+              ) : (
+                <div className="text-center p-8 bg-gray-50 border border-dashed border-gray-200 rounded-lg text-gray-400">
+                  No Business Unit mapping data available for this account.
+                </div>
+              )}
+            </div>
           </div>
         )}
 
@@ -582,6 +760,53 @@ export const AccountDetail = () => {
                     /* ── Composer: editable draft ────────────────────────────── */
                     <div className="space-y-4">
 
+                      {/* Human Review Status Banner */}
+                      <div className={`p-3 border rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
+                        approvedOverride[selectedTouch]
+                          ? 'bg-emerald-50/60 border-emerald-200/80'
+                          : 'bg-amber-50/60 border-amber-200/80'
+                      }`}>
+                        <div className="flex items-center space-x-2">
+                          <AlertCircle className={`h-4 w-4 shrink-0 ${approvedOverride[selectedTouch] ? 'text-emerald-600' : 'text-amber-600'}`} />
+                          <div>
+                            <span className={`text-[11px] font-bold block ${approvedOverride[selectedTouch] ? 'text-emerald-900' : 'text-amber-900'}`}>
+                              {approvedOverride[selectedTouch] ? 'Outreach Draft Approved & Dispatched' : 'Outreach Safety Gate: Human Review Required'}
+                            </span>
+                            <span className={`text-[10px] font-semibold block ${approvedOverride[selectedTouch] ? 'text-emerald-700' : 'text-amber-700'}`}>
+                              {approvedOverride[selectedTouch] ? 'Approved by operator and queued for outreach sequence.' : 'This email draft is staged in review queue. It will not be sent automatically.'}
+                            </span>
+                          </div>
+                        </div>
+                        <span className={`text-[9px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full border shrink-0 self-start sm:self-center ${
+                          approvedOverride[selectedTouch]
+                            ? 'bg-emerald-200/70 text-emerald-900 border-emerald-300'
+                            : 'bg-amber-200/70 text-amber-900 border-amber-300'
+                        }`}>
+                          {approvedOverride[selectedTouch] ? 'APPROVED_BY_OPERATOR' : 'DRAFT_PENDING_REVIEW'}
+                        </span>
+                      </div>
+
+                      {/* System Alignment Rationale Card */}
+                      {account.useCaseMapping && account.useCaseMapping.length > 0 && (
+                        <div className="bg-blue-50/30 border border-blue-100/70 rounded-lg p-3.5 space-y-1.5 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[9px] font-bold uppercase tracking-wider text-acq-blue flex items-center gap-1">
+                              <Sparkles className="h-3 w-3" />
+                              <span>Signal $\rightarrow$ BU $\rightarrow$ Persona Pipeline Flag</span>
+                            </span>
+                            <span className="text-[9px] font-bold text-navy bg-white px-2 py-0.5 rounded border border-card-border">
+                              Target BU: {account.useCaseMapping[0].lenovo_business_unit}
+                            </span>
+                          </div>
+                          <p className="text-[11px] text-navy font-bold">
+                            Offering: <span className="text-acq-blue">{account.useCaseMapping[0].service_offering}</span> | Recipient: <span className="text-gray-700">{primaryContact?.name} ({primaryContact?.role_title})</span>
+                          </p>
+                          <p className="text-[10.5px] text-gray-600 font-semibold leading-relaxed">
+                            <strong className="text-navy">System Rationale:</strong> {account.useCaseMapping[0].rationale}
+                          </p>
+                        </div>
+                      )}
+
                       {/* Templates row */}
                       <div className="space-y-1.5">
                         <span className="block text-[9px] uppercase font-bold text-gray-400 tracking-wider">Load Template</span>
@@ -677,14 +902,14 @@ export const AccountDetail = () => {
                       {/* Send action */}
                       <div className="flex items-center justify-between pt-1">
                         <span className="text-[9px] font-bold text-gray-400">
-                          {seq.touch_number === 1 ? '💡 Immediate Dispatch — Day 0 Touchpoint' : `💡 Auto-schedules Day ${seq.day} after Touch #1 sends`}
+                          {seq.touch_number === 1 ? '💡 Staged as Draft — Requires Operator Approval' : `💡 Auto-schedules Day ${seq.day} after Touch #1 is approved`}
                         </span>
                         <button
-                          onClick={() => handleSendDraft(selectedTouch, primaryContact?.name || 'Prospect')}
-                          className="bg-acq-blue hover:bg-blue-600 text-white text-[10px] font-bold px-4 py-2.5 rounded-md flex items-center gap-1.5 transition-all shadow-sm"
+                          onClick={() => handleApproveDraft(selectedTouch, primaryContact?.name || 'Prospect')}
+                          className="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold px-4 py-2.5 rounded-md flex items-center gap-1.5 transition-all shadow-sm"
                         >
                           <Send className="h-3.5 w-3.5 shrink-0" />
-                          Send Outbound Draft
+                          Approve & Queue Dispatch
                         </button>
                       </div>
 

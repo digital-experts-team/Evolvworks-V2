@@ -162,7 +162,7 @@ export const LandingPage = () => {
       gradient: 'from-blue-500 to-blue-600',
       bg: 'bg-blue-50',
       iconColor: 'text-blue-600',
-      trend: '+2 this month',
+      trend: '+2 active accounts',
     },
     {
       label: 'Validated Signals',
@@ -171,7 +171,7 @@ export const LandingPage = () => {
       gradient: 'from-violet-500 to-violet-600',
       bg: 'bg-violet-50',
       iconColor: 'text-violet-600',
-      trend: 'Across all accounts',
+      trend: 'Mapped to Lenovo BUs',
     },
     {
       label: 'Emails in Sequence',
@@ -180,7 +180,7 @@ export const LandingPage = () => {
       gradient: 'from-emerald-500 to-emerald-600',
       bg: 'bg-emerald-50',
       iconColor: 'text-emerald-600',
-      trend: 'Sent or scheduled',
+      trend: 'Human-staged drafts',
     },
     {
       label: 'Response Rate',
@@ -199,26 +199,35 @@ export const LandingPage = () => {
     if (type === 'email_sent')       return <Send className="h-3.5 w-3.5" />;
     if (type === 'email_opened')     return <MailOpen className="h-3.5 w-3.5" />;
     if (type === 'email_replied')    return <Reply className="h-3.5 w-3.5" />;
-    return <Activity className="h-3.5 w-3.5" />; // scheduled
+    return <Activity className="h-3.5 w-3.5" />;
   };
 
   return (
-    <main className="flex-1 w-full max-w-5xl mx-auto px-6 py-8" id="dashboard-home-main">
+    <main className="flex-1 w-full max-w-6xl mx-auto px-6 py-8" id="dashboard-home-main">
 
-      {/* ── Page Header ─────────────────────────────────────────────── */}
-      <div className="mb-8">
-        <div className="flex items-center gap-2 mb-2">
-          <div className="h-1 w-6 rounded-full bg-acq-blue" />
-          <span className="text-[10px] font-bold uppercase tracking-widest text-acq-blue">
-            Command Center
-          </span>
+      {/* ── Page Header ───────────────────────────────────────────── */}
+      <div className="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center space-x-2 text-navy mb-1">
+            <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight">
+              EvolvWork GTM Intelligence Pipeline
+            </h1>
+          </div>
+          <p className="text-gray-500 text-xs mt-1">
+            Intent-driven pipeline automation. System maps detected signals directly to Lenovo Business Units (Infrastructure Solutions, Intelligent Devices, Solutions & Services) and stages personalized outreach for operator review.
+          </p>
         </div>
-        <h1 className="text-2xl font-bold text-navy tracking-tight leading-tight">
-          GTM Intelligence Dashboard
-        </h1>
-        <p className="text-sm text-gray-500 mt-1.5 font-medium max-w-xl leading-relaxed">
-          Human-reviewed intent signals, active acquisition pipelines, and outbound sequence timelines.
-        </p>
+
+        <div className="flex items-center space-x-2 shrink-0">
+          <button
+            onClick={() => navigate('/signals')}
+            className="bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs px-4 py-2.5 rounded-lg transition-all shadow-md flex items-center space-x-1.5 font-header"
+          >
+            <Zap className="h-4 w-4" />
+            <span>Review Signal Inbox</span>
+          </button>
+        </div>
       </div>
 
       {/* ── KPI Grid ────────────────────────────────────────────────── */}

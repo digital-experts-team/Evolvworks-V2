@@ -36,121 +36,215 @@ export const Sidebar = () => {
     setTimeout(() => showToast('3 candidate signals found — pending review.'), 3000);
   };
 
-  const navItems = [
-    { to: '/',          label: 'Home',      icon: Home,   exact: true },
-    { to: '/signals',   label: 'Signals',   icon: Zap },
-    { to: '/pipeline',  label: 'Pipeline',  icon: Layers },
-    { to: '/sequences', label: 'Sequences', icon: Mail },
-    { to: '/contacts',  label: 'Contacts',  icon: Users },
+  // Full GTM Signal-to-Dispatch Pipeline Flow items
+  const pipelineFlowItems = [
+    {
+      step: '01',
+      to: '/signals',
+      label: 'Intent Signal Detection',
+      desc: 'Real-time market & regulatory scan',
+      icon: Zap,
+      badge: '11 Active',
+      badgeColor: 'bg-sky-500/20 text-sky-300 border-sky-500/30',
+    },
+    {
+      step: '02',
+      to: '/pipeline',
+      label: 'Business Unit Alignment',
+      desc: 'System maps & ranks stakeholders',
+      icon: Layers,
+      badge: '3 Units',
+      badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
+    },
+    {
+      step: '03',
+      to: '/sequences',
+      label: 'Human Review & Dispatch',
+      desc: 'Operator approves staged AI draft',
+      icon: Mail,
+      badge: '2 Pending',
+      badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+    },
   ];
 
   return (
     <>
       {/* ── Mobile toggle bar ────────────────────────────────────────── */}
       <div className="md:hidden flex items-center justify-between px-4 py-3 w-full border-b border-white/10 z-50"
-        style={{ background: 'linear-gradient(135deg, #141c50 0%, #0f1539 100%)' }}>
-        <div className="flex items-center gap-1.5">
-          <span className="text-base font-bold tracking-tight text-white">EvolvWork</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-[#38e8ff] shadow-[0_0_6px_#38e8ff]" />
+        style={{ background: 'linear-gradient(135deg, #0b0f19 0%, #111827 100%)' }}>
+        <div className="flex items-center gap-2">
+          <span className="text-base font-extrabold tracking-tight text-white font-header">EvolvWork</span>
+          <span className="h-2 w-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
         </div>
         <button onClick={toggleSidebar} className="p-1.5 rounded-md hover:bg-white/10 text-white/80 transition-colors">
           {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
-      {/* ── Sidebar ──────────────────────────────────────────────────── */}
+      {/* ── Sidebar Container ────────────────────────────────────────── */}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex flex-col w-60 border-r transition-transform duration-300 ease-out md:translate-x-0 md:static ${
+        className={`fixed inset-y-0 left-0 z-40 flex flex-col w-64 border-r transition-transform duration-300 ease-out md:translate-x-0 md:sticky md:top-0 md:h-screen shrink-0 ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
         style={{
-          background: 'linear-gradient(170deg, #141c50 0%, #0f1539 55%, #0d1232 100%)',
-          borderColor: '#1e2a5e',
+          background: '#070b12',
+          borderColor: '#151c2c',
         }}
         id="gtm-sidebar"
       >
         {/* Logo / Brand */}
         <div className="px-5 pt-6 pb-5 border-b border-white/5">
           <div className="flex items-center gap-2 mb-0.5">
-            <span className="text-[20px] font-bold tracking-tight text-white leading-none">EvolvWork</span>
-            <span className="h-1.5 w-1.5 rounded-full bg-[#38e8ff] animate-pulse shrink-0"
-              style={{ boxShadow: '0 0 6px #38e8ff' }} />
+            <span className="text-[19px] font-extrabold tracking-tight text-white leading-none font-header">EvolvWork</span>
+            <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shrink-0" />
           </div>
-          <p className="text-[9px] font-bold uppercase tracking-widest text-white/35 mt-1">
-            GTM Intelligence
+          <p className="text-[8.5px] font-bold uppercase tracking-widest text-slate-500 mt-1 font-mono">
+            GTM Signal-to-Dispatch Flow
           </p>
         </div>
 
         {/* Navigation */}
-        <nav className="flex-1 px-3 pt-4 pb-2 space-y-0.5 overflow-y-auto" aria-label="Main Navigation">
-          <p className="text-[8.5px] font-bold uppercase tracking-[0.12em] text-white/25 px-2 pb-2">
-            Workspace
-          </p>
-
-          {navItems.map((item) => (
+        <nav className="flex-1 px-0 pt-4 pb-2 space-y-4 overflow-y-auto" aria-label="Main Navigation">
+          
+          {/* Main Dashboard Link */}
+          <div>
+            <p className="text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-slate-500/80 px-4 pb-1.5 font-mono">
+              Workspace Overview
+            </p>
             <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.exact}
+              to="/"
+              end
               onClick={() => setIsOpen(false)}
               className={({ isActive }) =>
-                `group flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-semibold tracking-tight transition-all select-none ${
+                `group flex items-center gap-3 px-4 py-2.5 text-[12.5px] font-medium tracking-tight transition-all select-none font-header border-l-2 ${
                   isActive
-                    ? 'text-white'
-                    : 'text-white/55 hover:text-white/90'
+                    ? 'text-white bg-white/[0.03] border-sky-450'
+                    : 'text-slate-400 hover:text-slate-200 hover:bg-white/[0.01] border-transparent'
                 }`
               }
-              style={({ isActive }) => isActive
-                ? {
-                    background: 'rgba(255,255,255,0.08)',
-                    boxShadow: 'inset 3px 0 0 #38e8ff',
-                  }
-                : undefined
-              }
             >
-              <item.icon className="h-4 w-4 shrink-0 transition-transform group-hover:scale-105" />
-              <span className="flex-1">{item.label}</span>
-              <ChevronRight className="h-3 w-3 opacity-0 group-hover:opacity-40 transition-opacity shrink-0" />
+              <Home className="h-4 w-4 shrink-0 transition-transform group-hover:scale-105" />
+              <span className="flex-1">Command Center</span>
+              <ChevronRight className="h-3 w-3 opacity-0 group-hover:opacity-60 transition-opacity shrink-0" />
             </NavLink>
-          ))}
+          </div>
+
+          {/* Vertical Pipeline Flow Header */}
+          <div>
+            <div className="flex items-center justify-between px-4 pb-2">
+              <span className="text-[8.5px] font-extrabold uppercase tracking-[0.14em] text-slate-500/80 font-mono flex items-center gap-1.5">
+                <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                Signal Pipeline Flow
+              </span>
+              <span className="text-[8px] font-mono text-slate-500 uppercase font-bold">3 Steps</span>
+            </div>
+
+            {/* Vertical Flow Steps with Connecting Line */}
+            <div className="relative space-y-0.5">
+              {pipelineFlowItems.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setIsOpen(false)}
+                  className={({ isActive }) =>
+                    `group relative flex items-start gap-3 px-4 py-3 transition-all select-none border-l-2 ${
+                      isActive
+                        ? 'bg-white/[0.03] border-sky-450 text-white'
+                        : 'hover:bg-white/[0.01] border-transparent text-slate-400 hover:text-slate-200'
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {/* Step Icon Node */}
+                      <div
+                        className={`h-7.5 w-7.5 rounded-lg flex items-center justify-center shrink-0 z-10 transition-colors ${
+                          isActive
+                            ? 'bg-sky-500 text-slate-950 font-bold'
+                            : 'bg-slate-900 text-slate-500 border border-slate-800'
+                        }`}
+                      >
+                        <item.icon className="h-3.5 w-3.5" />
+                      </div>
+
+                      {/* Content */}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center justify-between">
+                          <span className={`text-[8.5px] font-mono font-bold uppercase tracking-wider ${isActive ? 'text-sky-400' : 'text-slate-550'}`}>
+                            Step {item.step}
+                          </span>
+                          {item.badge && (
+                            <span className={`text-[8px] font-mono font-bold px-1.5 py-0.2 rounded border ${item.badgeColor} shadow-none`}>
+                              {item.badge}
+                            </span>
+                          )}
+                        </div>
+
+                        <h4 className={`text-[12.5px] font-bold font-header truncate leading-snug mt-0.5 ${isActive ? 'text-white' : 'text-slate-300'}`}>
+                          {item.label}
+                        </h4>
+
+                        <p className={`text-[9.5px] leading-tight font-medium truncate mt-0.5 ${isActive ? 'text-slate-400' : 'text-slate-500'}`}>
+                          {item.desc}
+                        </p>
+                      </div>
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </div>
+          </div>
 
           {/* Divider */}
-          <div className="border-t border-white/5 mx-2 my-3" />
+          <div className="border-t border-white/5 mx-4" />
           
-          <p className="text-[8.5px] font-bold uppercase tracking-[0.12em] text-white/25 px-2 pb-2">
-            In Development
-          </p>
+          <div>
+            <p className="text-[8.5px] font-extrabold uppercase tracking-[0.12em] text-slate-500/80 px-4 pb-1.5 font-mono">
+              Secondary Hubs
+            </p>
 
-          {/* Retention (disabled) */}
-          <div
-            className="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[13px] font-semibold text-white/20 cursor-not-allowed select-none"
-            title="Retention workflow — coming soon"
-          >
-            <FolderKanban className="h-4 w-4 shrink-0" />
-            <div className="flex flex-col min-w-0">
-              <span>Retention</span>
-              <span className="text-[8px] uppercase tracking-widest text-white/15 font-bold">Coming soon</span>
+            <NavLink
+              to="/contacts"
+              onClick={() => setIsOpen(false)}
+              className={({ isActive }) =>
+                `group flex items-center gap-3 px-4 py-2.5 text-[12.5px] font-medium tracking-tight transition-all select-none font-header border-l-2 ${
+                  isActive
+                    ? 'text-white bg-white/[0.03] border-sky-450'
+                    : 'text-slate-400 hover:text-white hover:bg-white/[0.01] border-transparent'
+                }`
+              }
+            >
+              <Users className="h-3.5 w-3.5 shrink-0" />
+              <span className="flex-1">Contacts Directory</span>
+            </NavLink>
+
+            {/* Retention (disabled) */}
+            <div
+              className="flex items-center gap-3 px-4 py-2.5 text-[12.5px] font-medium text-slate-650 cursor-not-allowed select-none mt-0.5 font-header border-l-2 border-transparent"
+              title="Retention workflow — coming soon"
+            >
+              <FolderKanban className="h-3.5 w-3.5 shrink-0" />
+              <div className="flex flex-col min-w-0">
+                <span>Retention Hub</span>
+                <span className="text-[7.5px] uppercase tracking-wider text-slate-605 font-mono font-bold">Coming soon</span>
+              </div>
             </div>
           </div>
         </nav>
 
         {/* Bottom: Add Account CTA */}
-        <div className="px-4 py-5 border-t border-white/5">
+        <div className="px-4 py-4.5 border-t border-white/5 bg-[#070b12] mt-auto">
           <button
             onClick={() => setIsModalOpen(true)}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg font-bold text-[11px] uppercase tracking-wider text-[#0d1232] transition-all active:scale-95 select-none"
-            style={{
-              background: 'linear-gradient(135deg, #38e8ff 0%, #00c49a 100%)',
-              boxShadow: '0 2px 12px rgba(56,232,255,0.3)',
-            }}
+            className="w-full flex items-center justify-center gap-2 py-2 px-3.5 rounded-lg border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 text-white text-[11px] font-bold tracking-wide transition-all active:scale-95 select-none"
             id="add-account-btn"
           >
-            <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
+            <Plus className="h-3.5 w-3.5 stroke-[2.5] text-slate-350" />
             Add Account
           </button>
 
           {/* Version watermark */}
-          <p className="text-[8px] text-white/15 text-center mt-3 font-mono tracking-widest uppercase">
+          <p className="text-[8px] text-slate-600 text-center mt-2.5 font-mono tracking-wider uppercase">
             v0.9 · Demo Build
           </p>
         </div>

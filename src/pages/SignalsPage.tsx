@@ -123,6 +123,33 @@ export const SignalsPage = () => {
     return 0;
   };
 
+  // Helper to resolve mapped Business Unit and Offering for a given signal
+  const getMappedBUForSignal = (acc: any, signalId: string) => {
+    if (acc.useCaseMapping && acc.useCaseMapping.length > 0) {
+      const matched = acc.useCaseMapping.find((m: any) => 
+        m.signal_ids_referenced && m.signal_ids_referenced.includes(signalId)
+      );
+      if (matched) {
+        return {
+          bu: matched.lenovo_business_unit,
+          offering: matched.service_offering,
+          rationale: matched.rationale
+        };
+      }
+      const primary = acc.useCaseMapping[0];
+      return {
+        bu: primary.lenovo_business_unit,
+        offering: primary.service_offering,
+        rationale: primary.rationale
+      };
+    }
+    return {
+      bu: 'Infrastructure Solutions',
+      offering: 'Data Center & Hardware Scaling',
+      rationale: 'System default intent classification mapping.'
+    };
+  };
+
   // Gather all signals (included + contextOnly) from all acquisition accounts
   interface SignalFeedItem {
     id: string;
@@ -136,6 +163,9 @@ export const SignalsPage = () => {
     period: string;
     isContextOnly: boolean;
     dateScore: number;
+    mappedBU: string;
+    mappedOffering: string;
+    buRationale: string;
   }
 
   const allFeedItems: SignalFeedItem[] = [];
@@ -143,6 +173,7 @@ export const SignalsPage = () => {
   accounts.forEach((acc) => {
     // Included signals
     acc.signals.included.forEach((s: any) => {
+      const buInfo = getMappedBUForSignal(acc, s.signal_id);
       allFeedItems.push({
         id: s.signal_id,
         accountId: acc.id,
@@ -154,12 +185,16 @@ export const SignalsPage = () => {
         source: s.source_link,
         period: s.date_or_period,
         isContextOnly: false,
-        dateScore: getDateScore(s.date_or_period)
+        dateScore: getDateScore(s.date_or_period),
+        mappedBU: buInfo.bu,
+        mappedOffering: buInfo.offering,
+        buRationale: buInfo.rationale
       });
     });
 
     // Context-only signals
     acc.signals.contextOnly.forEach((s: any) => {
+      const buInfo = getMappedBUForSignal(acc, s.signal_id);
       allFeedItems.push({
         id: s.signal_id,
         accountId: acc.id,
@@ -171,7 +206,10 @@ export const SignalsPage = () => {
         source: s.source_link,
         period: s.date_or_period,
         isContextOnly: true,
-        dateScore: getDateScore(s.date_or_period)
+        dateScore: getDateScore(s.date_or_period),
+        mappedBU: buInfo.bu,
+        mappedOffering: buInfo.offering,
+        buRationale: buInfo.rationale
       });
     });
   });
@@ -193,31 +231,19 @@ export const SignalsPage = () => {
     return 'Recently';
   };
 
-  // Helper for signal text colors
-  const getSignalTypeColor = (type: string) => {
-    switch (type) {
-      case 'M&A / Restructuring':
-        return 'bg-blue-50 text-blue-700 border-blue-150';
-      case 'Facility Expansion':
-        return 'bg-indigo-50 text-indigo-700 border-indigo-150';
-      case 'Active Hiring':
-        return 'bg-purple-50 text-purple-700 border-purple-150';
-      case 'Capital Raise':
-        return 'bg-amber-50 text-amber-700 border-amber-150';
-      case 'Leadership Change':
-        return 'bg-orange-50 text-orange-700 border-orange-150';
-      case 'Compliance / Quality Strength':
-        return 'bg-emerald-50 text-emerald-700 border-emerald-150';
-      case 'Rapid Growth / Scaling':
-        return 'bg-cyan-50 text-cyan-700 border-cyan-150';
-      case 'Headcount Scaling Signal':
-        return 'bg-teal-50 text-teal-700 border-teal-150';
-      case 'International / Cross-border Ops':
-        return 'bg-sky-50 text-sky-700 border-sky-150';
-      default:
-        return 'bg-gray-100 text-gray-700 border-gray-200';
+  // Helper for Business Unit badge style
+  const getBUColorStyle = (bu: string) => {
+    const b = bu.toLowerCase();
+    if (b.includes('infrastructure')) {
+      return 'bg-indigo-600 text-white border-indigo-700 shadow-3xs';
     }
+    if (b.includes('device') || b.includes('intelligent') || b.includes('workforce')) {
+      return 'bg-sky-600 text-white border-sky-700 shadow-3xs';
+    }
+    return 'bg-emerald-600 text-white border-emerald-700 shadow-3xs';
   };
+
+
 
   // Filter signals
   const filteredItems = allFeedItems.filter(item => {
@@ -238,16 +264,24 @@ export const SignalsPage = () => {
   });
 
   return (
-    <main className="flex-1 max-w-4xl w-full mx-auto px-6 py-8" id="signals-page-main">
-      {/* Title */}
-      <div className="mb-6">
-        <div className="flex items-center space-x-2 text-navy mb-1">
-          <Zap className="h-5 w-5 text-acq-blue" />
-          <h1 className="text-xl md:text-2xl font-bold tracking-tight">Signal Activity Feed</h1>
+    <main className="flex-1 max-w-5xl w-full mx-auto px-6 py-8" id="signals-page-main">
+      
+      {/* Title Header */}
+      <div className="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div className="flex items-center space-x-2 text-navy mb-1">
+            <Zap className="h-5 w-5 text-acq-blue" />
+            <h1 className="text-xl md:text-2xl font-bold tracking-tight">Intent Signals & Business Unit Alignment Feed</h1>
+          </div>
+          <p className="text-gray-500 text-xs">
+            Multi-account intent tracking inbox. System matches signals to Business Units (Infrastructure Solutions, Intelligent Devices, Solutions & Services) and flags alignment rationales.
+          </p>
         </div>
-        <p className="text-gray-500 text-xs">
-          Multi-account intent tracking inbox. Click a card to audit verification documents and targeting rationales.
-        </p>
+        <div className="flex items-center space-x-2 shrink-0">
+          <span className="text-[10px] font-mono font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded border border-sky-100 hidden sm:inline-block">
+            {sortedItems.length} Signals Monitored
+          </span>
+        </div>
       </div>
 
       {/* Filter & Sort Controls */}
@@ -356,8 +390,11 @@ export const SignalsPage = () => {
                         {item.accountName}
                       </span>
                       <span className="text-[10px] text-gray-300">•</span>
-                      <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded border ${getSignalTypeColor(item.signalType)}`}>
+                      <span className="text-[9.5px] font-medium text-slate-500 bg-slate-50 border border-slate-200/80 px-1.5 py-0.5 rounded">
                         {item.signalType}
+                      </span>
+                      <span className={`text-[9.5px] font-extrabold px-2.5 py-0.5 rounded border ${getBUColorStyle(item.mappedBU)}`}>
+                        {item.mappedBU}
                       </span>
                       {item.isContextOnly && (
                         <span className="text-[9px] font-bold text-gray-400 bg-gray-100 border border-gray-200 px-1 py-0.5 rounded">
@@ -407,6 +444,26 @@ export const SignalsPage = () => {
                 {/* Collapsible dossier area */}
                 {isExpanded && (
                   <div className="bg-slate-50 border-t border-gray-150 p-5 rounded-b-lg space-y-4 text-xs">
+                    
+                    {/* System Flag: Business Unit Alignment (Why & How) */}
+                    <div className="bg-white p-3.5 rounded-lg border border-card-border shadow-3xs space-y-2">
+                      <div className="flex items-center justify-between">
+                        <span className="text-[9px] font-bold uppercase tracking-wider text-acq-blue flex items-center space-x-1">
+                          <Zap className="h-3 w-3" />
+                          <span>System Flag: Business Unit Alignment</span>
+                        </span>
+                        <span className="text-[9px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">
+                          Offering: {item.mappedOffering}
+                        </span>
+                      </div>
+                      <p className="text-xs text-navy font-bold">
+                        Mapped Business Unit: <span className="text-acq-blue">{item.mappedBU}</span>
+                      </p>
+                      <p className="text-[11px] text-gray-600 font-medium leading-relaxed">
+                        <strong className="text-navy">Alignment Rationale (Why & How):</strong> {item.buRationale}
+                      </p>
+                    </div>
+
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {/* Left info column */}
                       <div className="space-y-2.5">

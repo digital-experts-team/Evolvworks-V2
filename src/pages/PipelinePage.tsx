@@ -6,6 +6,17 @@ import { showToast } from '../utils/toast';
 
 export const PipelinePage = () => {
   const navigate = useNavigate();
+
+  const cleanBUName = (buName: string): string => {
+    if (!buName) return 'Infrastructure Solutions';
+    let cleaned = buName
+      .replace(/\bISG\b/g, 'Infrastructure Solutions')
+      .replace(/\bIDG\b/g, 'Intelligent Devices')
+      .replace(/\bSSG\b/g, 'Solutions & Services')
+      .replace(/Group/g, '')
+      .trim();
+    return cleaned;
+  };
   
   // Dynamic state for accounts
   const [accounts, setAccounts] = useState<any[]>(getAcquisitionAccounts());
@@ -23,18 +34,16 @@ export const PipelinePage = () => {
     return () => window.removeEventListener('accounts-updated', handleUpdate);
   }, []);
 
-  // Initialize contact stages based on email statuses
+  // Initialize contact stages based on email statuses and localStorage
   useEffect(() => {
+    const stored = localStorage.getItem('evolvwork_contact_stages');
+    if (stored) {
+      setContactStages(JSON.parse(stored));
+      return;
+    }
     const initialStages: Record<string, string> = {};
     accounts.forEach(acc => {
       acc.contacts.forEach((c: any) => {
-        // If stage is already defined in state, keep it
-        if (contactStages[c.contact_id]) {
-          initialStages[c.contact_id] = contactStages[c.contact_id];
-          return;
-        }
-
-        // Determine default stage from sequence status
         let stage = 'Identified';
         if (acc.id === 'ACC-001' && c.name === 'Surendra Somani') {
           stage = 'Email Sent';
@@ -47,6 +56,7 @@ export const PipelinePage = () => {
       });
     });
     setContactStages(initialStages);
+    localStorage.setItem('evolvwork_contact_stages', JSON.stringify(initialStages));
   }, [accounts]);
 
   // Contact pipeline columns
@@ -61,7 +71,13 @@ export const PipelinePage = () => {
 
   // Move contact to another stage
   const handleStageChange = (contactId: string, contactName: string, newStage: string) => {
-    setContactStages(prev => ({ ...prev, [contactId]: newStage }));
+    const updated = { ...contactStages, [contactId]: newStage };
+    setContactStages(updated);
+    localStorage.setItem('evolvwork_contact_stages', JSON.stringify(updated));
+    
+    // Dispatch a custom event to notify other pages
+    window.dispatchEvent(new Event('contact-stages-updated'));
+    
     showToast(`${contactName} moved to ${newStage}`);
   };
 
@@ -186,7 +202,7 @@ export const PipelinePage = () => {
                             {contact.decisionAuthority} Auth
                           </span>
                           <span className="text-[9px] font-bold text-gray-400 bg-gray-150 px-1.5 py-0.5 rounded truncate max-w-[110px]">
-                            {contact.mappedBusinessUnit}
+                            {cleanBUName(contact.mappedBusinessUnit)}
                           </span>
                         </div>
 

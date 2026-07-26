@@ -25,7 +25,7 @@ export const TopBar = () => {
 
   const routeLabels: Record<string, string> = {
     '/signals':   'Signal Feed',
-    '/pipeline':  'Pipeline',
+    '/pipeline':  'Business Unit Alignment',
     '/sequences': 'Sequences',
     '/contacts':  'Contacts',
   };
@@ -66,7 +66,7 @@ export const TopBar = () => {
       crumbs.push(
         <Link key="pipeline-link" to="/pipeline"
           className="text-[11px] font-semibold text-gray-400 hover:text-navy transition-colors">
-          Pipeline
+          Business Unit Alignment
         </Link>
       );
       crumbs.push(sep('s2'));
